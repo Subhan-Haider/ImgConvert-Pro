@@ -44,8 +44,8 @@ const ARTICLES: Article[] = [
     category: 'Performance',
     date: 'May 15, 2026',
     readTime: '8 min read',
-    author: 'Alex Thorne',
-    authorRole: 'Senior Media Engineer',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
     summary: 'Compare quality retention, alpha channels transparency, and visual artifacts between standard PNG/JPEG and next-gen compression formats.',
     coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
     content: [
@@ -62,8 +62,8 @@ const ARTICLES: Article[] = [
     category: 'WASM',
     date: 'May 10, 2026',
     readTime: '6 min read',
-    author: 'Elena Rostova',
-    authorRole: 'Core Systems Developer',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
     summary: 'Explore how running Tesseract OCR engines directly inside local browser processes extracts editable text from raw mobile camera captures securely.',
     coverImage: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80',
     content: [
@@ -80,8 +80,8 @@ const ARTICLES: Article[] = [
     category: 'Privacy',
     date: 'May 08, 2026',
     readTime: '6 min read',
-    author: 'Maya Lin',
-    authorRole: 'Security Researcher',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
     summary: 'Learn how the SubtleCrypto API and WebAssembly PDF encryption algorithms secure document byte streams directly inside browser client memory without third-party decryption relays.',
     coverImage: 'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=800&q=80',
     content: [
@@ -97,8 +97,8 @@ const ARTICLES: Article[] = [
     category: 'General',
     date: 'May 05, 2026',
     readTime: '5 min read',
-    author: 'Marcus Vane',
-    authorRole: 'Lead UI Designer',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
     summary: 'Understand how client-side vector rasterization and SVG structural compiling allow high-fidelity image scaling and seamless responsive visual exports.',
     coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
     content: [
@@ -114,8 +114,8 @@ const ARTICLES: Article[] = [
     category: 'Performance',
     date: 'May 01, 2026',
     readTime: '7 min read',
-    author: 'Nolan Vance',
-    authorRole: 'Parallel Systems Developer',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
     summary: 'A deep dive into browser Web Workers, dynamic task pools, and parallel offscreen rendering strategies to convert hundreds of files concurrently without blocking interface feedback.',
     coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
     content: [
@@ -123,6 +123,77 @@ const ARTICLES: Article[] = [
       'To prevent this, ImgConvert Pro implements a dynamic Web Worker architecture. By spawning multiple parallel threads, the main UI thread remains completely free for user interaction while CPU-intensive pixel conversions execute in the background.',
       'Each file in a batch is assigned to an isolated background worker. These workers maintain their own WebAssembly memories and execute raw compression, scaling, and file compilation concurrently. This allows you to process hundreds of items simultaneously without a single drop in UI frame rate.',
       'This multithreaded design utilizes every processing core on your local machine. It turns your browser into a high-powered, fully private local workstation that handles heavy-duty processing with ease.'
+    ]
+  },
+  {
+    id: 'video-converter-browser',
+    title: 'How to Convert Any Video Format Directly in Your Browser — No Software Needed',
+    category: 'Video',
+    date: 'Jun 20, 2026',
+    readTime: '6 min read',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
+    summary: 'Discover how FFmpeg compiled to WebAssembly enables full video conversion, trimming, compression, and GIF export — all running privately inside your browser tab.',
+    coverImage: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
+    content: [
+      'Video conversion has traditionally been locked behind heavy desktop applications like HandBrake or Adobe Media Encoder. These tools require installation, hardware overhead, and often force you to upload files to cloud servers. ImgConvert Pro changes all of this by bringing FFmpeg — the world\'s most powerful media processing library — directly into the browser via WebAssembly.',
+      'WebAssembly (WASM) allows compiled C/C++ binaries to run inside a sandboxed browser environment at near-native speeds. The @ffmpeg/core package wraps the full FFmpeg binary into a WASM module that loads on demand. Once loaded, it can process any video file you pass it — entirely inside your own machine\'s RAM.',
+      'With ImgConvert Pro\'s Video Tools, you can convert between MP4, WebM, AVI, MKV, MOV, and FLV formats. You can trim your clip to an exact time range, downscale resolution to 1080p / 720p / 480p, lock the framerate to 60 / 30 / 24 FPS, or adjust playback speed to create slow-motion or fast-forward effects.',
+      'Advanced options include a CRF quality slider (0–51) for fine-grained compression control, grayscale filter, horizontal mirror (hflip), and even animated GIF export at 10 FPS with Lanczos scaling. You can also strip the audio track and export it as a standalone MP3 file.',
+      'Because every operation runs inside the browser\'s local memory sandbox, your video files are never uploaded to any server. You can even disconnect from the internet mid-conversion and it will complete without interruption.'
+    ]
+  },
+  {
+    id: 'video-noise-gif-compression',
+    title: 'Browser Video Compression & GIF Export: A Technical Deep Dive',
+    category: 'Video',
+    date: 'Jun 15, 2026',
+    readTime: '5 min read',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
+    summary: 'Explore how CRF-based H.264 encoding, the ultrafast WASM preset, and palette-optimized GIF generation work inside a browser-native FFmpeg pipeline.',
+    coverImage: 'https://images.unsplash.com/photo-1536240478700-b869ad10a2eb?auto=format&fit=crop&w=800&q=80',
+    content: [
+      'One of the most powerful features in browser-native video processing is CRF (Constant Rate Factor) compression. CRF controls the quality-to-size tradeoff in H.264 encoding — lower values mean higher quality and larger files, while higher values sacrifice quality for smaller file sizes. The default CRF of 23 balances both beautifully for most use cases.',
+      'In a browser WASM environment, encoding speed is paramount because the CPU thread budget is more constrained than a native desktop environment. ImgConvert Pro uses the ultrafast preset to dramatically reduce encoding time at the cost of a slightly larger output file — an ideal tradeoff when working in-browser.',
+      'One of the most popular video exports is the animated GIF — perfect for social media previews, reaction clips, and loop animations. Generating a high-quality GIF requires careful palette sampling. FFmpeg\'s palette-based GIF encoder samples the first N frames, builds an optimized 256-color palette using the palettegen filter, and then applies it during dithering via paletteuse.',
+      'ImgConvert Pro simplifies this to a single click — just select GIF as your output format and the tool automatically scales to 320px wide (preserving aspect ratio) at 10 FPS using Lanczos interpolation. The result is a compact, smooth, and visually clean animated GIF ready to share instantly.'
+    ]
+  },
+  {
+    id: 'audio-noise-removal-browser',
+    title: 'Removing Background Noise from Audio Recordings Entirely in Your Browser',
+    category: 'Audio',
+    date: 'Jul 01, 2026',
+    readTime: '7 min read',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
+    summary: 'Learn how a multi-stage FFmpeg filter chain — high-pass, noise gate, anlmdn spectral denoising, compressor, and loudness normalization — cleans audio without any server uploads.',
+    coverImage: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80',
+    content: [
+      'Every audio recording carries unwanted noise — the hum of an air conditioner, the hiss of a cheap microphone, the rumble of street traffic. Traditional noise removal tools like Adobe Audition or iZotope RX require expensive licenses and route your files through cloud processing. ImgConvert Pro\'s Audio Tools solve this by running a complete multi-stage noise removal pipeline 100% inside your browser.',
+      'The filter chain begins with a high-pass filter that cuts all frequencies below a configurable threshold (default: 80 Hz for voice). This eliminates low-frequency rumble from HVAC systems, desk vibrations, and traffic. A complementary low-pass filter then removes high-frequency hiss above 8kHz — the characteristic noise of cheap microphone preamps.',
+      'Next, a noise gate (agate) silences audio below a threshold level. When you\'re not speaking, the gate closes and eliminates background noise that leaks through between words. The threshold, attack time, and release time are all tunable.',
+      'The heart of the denoising pipeline is anlmdn — FFmpeg\'s Non-Local Means Denoising filter. Originally developed for image processing, NLM denoising operates on the audio spectrogram frame-by-frame, comparing each frequency bin against similar patches across time and averaging them. This intelligently separates stationary noise from the dynamic signal.',
+      'Finally, a dynamic compressor evens out the audio levels, followed by loudnorm — FFmpeg\'s EBU R128 loudness normalization filter — which targets -16 LUFS integrated loudness with a true peak ceiling of -1.5 dBTP. The result is broadcast-ready audio that sounds clean, balanced, and professional.'
+    ]
+  },
+  {
+    id: 'web-audio-api-waveform',
+    title: 'Building a Real-Time Audio Waveform Visualizer with the Web Audio API',
+    category: 'Audio',
+    date: 'Jun 28, 2026',
+    readTime: '5 min read',
+    author: 'Subhan Haider',
+    authorRole: 'Founder & Lead Architect',
+    summary: 'A step-by-step look at how AnalyserNode, requestAnimationFrame, and HTML5 Canvas combine to render live waveforms for both original and cleaned audio tracks.',
+    coverImage: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80',
+    content: [
+      'One of the most visually compelling features of ImgConvert Pro\'s Audio Tools is the live waveform visualizer. When you press play on your audio, a canvas animation immediately springs to life — drawing the real-time time-domain waveform of your audio signal at 60 frames per second.',
+      'This is powered entirely by the Web Audio API\'s AnalyserNode. The AnalyserNode is connected between the MediaElementAudioSourceNode (your audio element) and the AudioContext destination (your speakers). Every animation frame, getByteTimeDomainData() is called to fill a Uint8Array buffer with 2048 amplitude samples.',
+      'These samples are then plotted on an HTML5 Canvas element using a lineTo() path. Each sample maps to a horizontal x position (sliceWidth = canvas.width / bufferLength) and a vertical y position normalized from 0-255 to 0-canvasHeight. The result is a smooth, continuous waveform line that mirrors your audio in real time.',
+      'The audio tools page shows two simultaneous waveforms — a blue one for the original audio and a green one for the cleaned output. This side-by-side comparison makes it immediately obvious how much noise has been removed. The cleaned waveform shows a noticeably quieter baseline between speech segments, with cleaner, more defined peaks.',
+      'The entire visualization runs without any external libraries — just vanilla Web Audio API, requestAnimationFrame, and a Canvas 2D context. This keeps the bundle size minimal while delivering a premium, real-time audio experience directly in the browser.'
     ]
   }
 ];
@@ -214,7 +285,7 @@ export default function Blog() {
 
   const selectedArticle = allArticles.find(a => a.id === selectedArticleId);
 
-  const categories = ['All', 'Privacy', 'Performance', 'WASM', 'General'];
+  const categories = ['All', 'Privacy', 'Performance', 'WASM', 'General', 'Video', 'Audio'];
 
   const filteredArticles = allArticles.filter(a => {
     const matchesSearch = a.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -344,9 +415,18 @@ export default function Blog() {
 
                     <div className="border-t border-black/5 dark:border-white/5 pt-4 flex items-center justify-between mt-auto">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-primary-500/10 border border-primary-500/20 flex items-center justify-center text-primary-600 dark:text-primary-450 text-xs font-bold font-display">
-                          {a.author.split(' ').map(n => n[0]).join('')}
-                        </div>
+                        {a.author === 'Subhan Haider' ? (
+                          <img
+                            src="https://avatars.githubusercontent.com/Subhan-Haider"
+                            alt="Subhan Haider"
+                            className="w-8 h-8 rounded-full object-cover border-2 border-primary-500/30"
+                            onError={(e) => { e.currentTarget.style.display='none'; }}
+                          />
+                        ) : (
+                          <div className="w-8 h-8 rounded-full bg-primary-500/10 border border-primary-500/20 flex items-center justify-center text-primary-600 dark:text-primary-450 text-xs font-bold font-display">
+                            {a.author.split(' ').map((n: string) => n[0]).join('')}
+                          </div>
+                        )}
                         <div>
                           <div className="text-xs font-bold text-slate-900 dark:text-white leading-none truncate max-w-[120px]">{a.author}</div>
                           <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-none truncate max-w-[120px]">{a.authorRole}</div>
