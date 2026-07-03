@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { to: '/video-tools', label: 'Video Tools' },
   { to: '/audio-tools', label: 'Audio Tools' },
   { to: '/features', label: 'Features' },
-  { to: '/blog', label: 'Blog' },
+
   { to: '/about', label: 'About' },
 ];
 
