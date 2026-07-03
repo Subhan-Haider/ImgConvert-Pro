@@ -435,8 +435,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-        </div>
-
         {/* Latest from the Blog Section */}
         <div className="mb-28 max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-12 px-4">
