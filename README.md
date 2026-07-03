@@ -1,6 +1,6 @@
 <div align="center">
   
-# 🎨 ImgConvert Pro & 📄 Client-Side PDF Tools
+# 🎨 ImgConvert Pro & 📄 Client-Side Media Suite
 
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -8,7 +8,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![WebAssembly](https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white)](https://webassembly.org/)
 
-**A powerful, premium local-first document workspace for processing images and PDFs entirely inside the browser's virtualized sandbox.**
+**A powerful, premium local-first workspace for processing images, PDFs, video, and audio entirely inside the browser's virtualized sandbox.**
 <br />
 *No files are ever uploaded to a server—100% processing in client-side RAM memory with GPU-bound canvas acceleration.*
 
@@ -25,9 +25,11 @@ graph TD
     C -->|WebAssembly Worker| D[Offline OCR Engine]
     C -->|pdf-lib Core| E[Page Merging / Annotator / Metadata Editor]
     C -->|HTML5 Canvas| F[Batch Image Convert / Quality Compress]
+    C -->|FFmpeg WASM| H[Video & Audio Processing]
     D -->|Export Output| G[Trigger Native Direct Download]
     E -->|Export Output| G
     F -->|Export Output| G
+    H -->|Export Output| G
     style B fill:#312e81,stroke:#6366f1,stroke-width:2px,color:#fff
     style G fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
 ```
@@ -57,6 +59,16 @@ graph TD
 * **Forms & Widget Flattener:** Flatten editable fields and visual annotations to lock down vector layouts.
 * **Office-to-PDF Converter:** Convert documents, text files, and spreadsheets locally.
 * **PDF to High-Res Images & Images to PDF:** Dynamic bi-directional conversion pipelines.
+
+### 🎥 In-Browser Video Processing
+* **WASM Video Format Conversion:** Convert MP4, WebM, AVI, MKV, MOV, and FLV formats completely offline.
+* **Smart Compression:** Reduce video file sizes with adjustable quality sliders and resolution scaling.
+* **GIF Creator:** Turn video clips into high-quality animated GIFs with custom framerate limits.
+
+### 🎵 In-Browser Audio Processing
+* **Audio Format Conversion:** Export to MP3, WAV, OGG, and FLAC using FFmpeg WASM.
+* **Spectral Noise Removal:** Isolate and remove background hums and hisses with advanced frequency filters.
+* **Noise Profiles:** Optimized multi-stage filtering for speech/podcasts or full-spectrum music.
 
 ---
 
@@ -127,6 +139,8 @@ Image-Converter-website-main/
 │   │   ├── Home.tsx        # Hero Router Landing page
 │   │   ├── Converter.tsx   # Batch Image converting engine
 │   │   ├── PdfTools.tsx    # PDF Suite & interactive editor
+│   │   ├── VideoTools.tsx  # Video converter and GIF tools
+│   │   ├── AudioTools.tsx  # Audio converter and Noise Removal tools
 │   │   ├── Features.tsx    # Feature breakdown & compliance grids
 │   │   ├── Blog.tsx        # Blog center & local CMS modal
 │   │   └── About.tsx       # About page

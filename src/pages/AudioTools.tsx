@@ -498,7 +498,7 @@ export default function AudioTools() {
 
   // ─────────────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+    <div className="min-h-screen bg-slate-50 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 text-slate-900 dark:text-slate-100">
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Background glows */}
@@ -515,7 +515,7 @@ export default function AudioTools() {
             <Wand2 className="w-8 h-8 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl md:text-4xl font-black text-white leading-tight">Audio Noise Removal</h1>
+            <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white leading-tight">Audio Noise Removal</h1>
             <p className="text-slate-400 mt-1 text-sm">
               Remove background noise, hiss &amp; hum from any audio — 100% in-browser, private.
             </p>
@@ -545,7 +545,7 @@ export default function AudioTools() {
             className={`relative border-2 border-dashed rounded-3xl p-16 text-center transition-all duration-300 cursor-pointer group
               ${isDragging
                 ? 'border-violet-400 bg-violet-500/10 scale-[1.01]'
-                : 'border-slate-700 hover:border-violet-500/60 hover:bg-violet-500/5 bg-slate-900/40'}`}
+                : 'border-slate-300 dark:border-slate-700 hover:border-violet-500/60 hover:bg-violet-500/5 bg-white dark:bg-slate-900/40'}`}
           >
             <input id="audio-upload" type="file" accept="audio/*" className="hidden"
               onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])} />
@@ -557,7 +557,7 @@ export default function AudioTools() {
               >
                 <Music className="w-10 h-10 text-violet-400" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
                 {isDragging ? 'Drop it here!' : 'Drop audio here or click to upload'}
               </h3>
               <p className="text-slate-500 text-sm">Supports MP3, WAV, OGG, FLAC, AAC, M4A and more</p>
@@ -567,7 +567,7 @@ export default function AudioTools() {
           <div className="space-y-5">
 
             {/* ── Input Audio Player ── */}
-            <Card className="p-5 bg-slate-900/60 border border-white/5 backdrop-blur-sm rounded-2xl">
+            <Card className="p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 backdrop-blur-sm rounded-2xl">
               <AudioPlayer
                 label="Original Audio"
                 labelColor="text-blue-400"
@@ -597,14 +597,14 @@ export default function AudioTools() {
             </Card>
 
             {/* ── Noise Settings ── */}
-            <Card className="p-5 bg-slate-900/60 border border-white/5 backdrop-blur-sm rounded-2xl">
+            <Card className="p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 backdrop-blur-sm rounded-2xl">
               <div className="flex items-center gap-2 mb-5">
                 <Waves className="w-4 h-4 text-violet-400" />
-                <h2 className="font-bold text-white text-sm uppercase tracking-wider">Noise Profile</h2>
+                <h2 className="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider">Noise Profile</h2>
               </div>
 
               {/* Profile selector */}
-              <div className="grid grid-cols-3 gap-3 mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
                 {([
                   { id: 'voice', label: 'Voice / Podcast', icon: <Mic className="w-4 h-4" />, desc: 'Optimized for speech clarity' },
                   { id: 'music', label: 'Music', icon: <Music className="w-4 h-4" />, desc: 'Preserves full frequency range' },
@@ -614,7 +614,7 @@ export default function AudioTools() {
                     className={`p-3 rounded-xl border text-left transition-all duration-200 group
                       ${noiseProfile === p.id
                         ? 'border-violet-500/60 bg-violet-500/10 shadow-lg shadow-violet-500/10'
-                        : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'}`}
+                        : 'border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/30 hover:border-slate-400 dark:hover:border-slate-600'}`}
                   >
                     <div className={`mb-2 ${noiseProfile === p.id ? 'text-violet-400' : 'text-slate-500 group-hover:text-slate-400'}`}>{p.icon}</div>
                     <p className={`text-xs font-bold ${noiseProfile === p.id ? 'text-violet-300' : 'text-slate-400'}`}>{p.label}</p>
@@ -697,13 +697,13 @@ export default function AudioTools() {
             </Card>
 
             {/* ── Format & Process ── */}
-            <Card className="p-5 bg-slate-900/60 border border-white/5 backdrop-blur-sm rounded-2xl">
+            <Card className="p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 backdrop-blur-sm rounded-2xl">
               <div className="flex flex-col sm:flex-row gap-4 items-end">
                 <div className="flex-1 space-y-2">
                   <label className="text-sm font-semibold text-slate-300">Output Format</label>
                   <select id="output-format" value={outputFormat}
                     onChange={(e) => setOutputFormat(e.target.value as typeof outputFormat)}
-                    className="w-full h-12 bg-slate-800 border border-slate-700 rounded-xl px-4 text-slate-300 outline-none focus:border-violet-500 transition-colors"
+                    className="w-full h-12 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-slate-700 dark:text-slate-300 outline-none focus:border-violet-500 transition-colors"
                   >
                     <option value="mp3">MP3 — Compressed (most compatible)</option>
                     <option value="wav">WAV — Lossless (studio quality)</option>
@@ -729,7 +729,7 @@ export default function AudioTools() {
 
               {isProcessing && (
                 <div className="mt-4">
-                  <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
                     <div
                       className="bg-gradient-to-r from-violet-600 to-indigo-500 h-2 rounded-full transition-all duration-300"
                       style={{ width: `${Math.max(2, Math.min(100, progress))}%` }}
@@ -742,7 +742,7 @@ export default function AudioTools() {
 
             {/* ── Output Audio Player ── */}
             {outputUrl && (
-              <Card className="p-5 bg-slate-900/60 border border-emerald-500/20 backdrop-blur-sm rounded-2xl">
+              <Card className="p-5 bg-white/80 dark:bg-slate-900/60 border border-emerald-500/20 backdrop-blur-sm rounded-2xl">
                 <AudioPlayer
                   label="Cleaned Audio"
                   labelColor="text-emerald-400"
@@ -771,7 +771,7 @@ export default function AudioTools() {
                         Download Clean Audio (.{outputFormat})
                       </button>
                       <button onClick={handleProcess}
-                        className="flex items-center justify-center gap-2 px-5 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 rounded-xl font-semibold text-sm transition-all"
+                        className="flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-semibold text-sm transition-all"
                       >
                         <RefreshCw className="w-4 h-4" />
                         Re-process
@@ -792,9 +792,9 @@ export default function AudioTools() {
             { icon: <Volume2 className="w-5 h-5 text-blue-400" />, title: 'Multi-Stage Filter Chain', desc: 'High-pass + Low-pass + Noise Gate + Compressor + Loudness normalization applied in sequence for maximum clarity.' },
             { icon: <VolumeX className="w-5 h-5 text-emerald-400" />, title: '100% Private & Local', desc: 'All processing happens in your browser via WebAssembly. Your audio never leaves your device.' },
           ].map((item, i) => (
-            <div key={i} className="p-4 bg-slate-900/40 border border-white/5 rounded-2xl">
+            <div key={i} className="p-4 bg-white/60 dark:bg-slate-900/40 border border-slate-200 dark:border-white/5 rounded-2xl">
               <div className="mb-3">{item.icon}</div>
-              <h3 className="text-sm font-bold text-white mb-1">{item.title}</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">{item.title}</h3>
               <p className="text-xs text-slate-500 leading-relaxed">{item.desc}</p>
             </div>
           ))}

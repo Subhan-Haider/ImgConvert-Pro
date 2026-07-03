@@ -156,7 +156,7 @@ export default function Home() {
         </div>
 
         {/* Primary Tools Grid */}
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 mb-24 sm:mb-28">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-24 sm:mb-28">
           {/* PDF Editor Card */}
           <Link to="/pdf-tools" className="block group">
             <div className="h-full relative p-[2px] rounded-2xl bg-gradient-to-b from-primary-500/20 to-transparent hover:from-primary-500/50 transition-all duration-500">
@@ -364,24 +364,26 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-slate-200 dark:border-white/5 bg-white/50 dark:bg-slate-900/40 backdrop-blur shadow-xl">
-            <div className="grid grid-cols-3 border-b border-slate-200 dark:border-white/10 p-4 font-bold text-xs sm:text-sm text-slate-800 dark:text-white bg-slate-100/50 dark:bg-slate-900/60">
-              <div>Feature</div>
-              <div className="text-primary-600 dark:text-primary-400 flex items-center gap-1.5"><Sparkles size={14} /> ImgConvert Pro</div>
-              <div className="text-slate-500">Other Tools</div>
-            </div>
-            {[
-              { f: 'File Security', local: '100% Private (Stays on Device)', other: 'Uploaded to external cloud' },
-              { f: 'Speed & Queueing', local: 'Instant (GPU-Accelerated)', other: 'Depends on server loads' },
-              { f: 'Limits & Fees', local: 'Unlimited Files & Pages', other: 'Strict size caps / Subscriptions' },
-              { f: 'Offline Capabilities', local: 'Works fully offline', other: 'Requires internet connection' }
-            ].map((row, idx) => (
-              <div key={idx} className="grid grid-cols-3 p-4 border-b border-slate-100 dark:border-white/5 last:border-b-0 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                <div className="font-semibold text-slate-800 dark:text-white">{row.f}</div>
-                <div className="text-emerald-600 dark:text-emerald-400 font-medium">✓ {row.local}</div>
-                <div className="text-slate-400">✗ {row.other}</div>
+          <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-slate-200 dark:border-white/5 bg-white/50 dark:bg-slate-900/40 backdrop-blur shadow-xl overflow-x-auto hide-scrollbar">
+            <div className="min-w-[600px]">
+              <div className="grid grid-cols-3 border-b border-slate-200 dark:border-white/10 p-4 font-bold text-xs sm:text-sm text-slate-800 dark:text-white bg-slate-100/50 dark:bg-slate-900/60">
+                <div>Feature</div>
+                <div className="text-primary-600 dark:text-primary-400 flex items-center gap-1.5"><Sparkles size={14} /> ImgConvert Pro</div>
+                <div className="text-slate-500">Other Tools</div>
               </div>
-            ))}
+              {[
+                { f: 'File Security', local: '100% Private (Stays on Device)', other: 'Uploaded to external cloud' },
+                { f: 'Speed & Queueing', local: 'Instant (GPU-Accelerated)', other: 'Depends on server loads' },
+                { f: 'Limits & Fees', local: 'Unlimited Files & Pages', other: 'Strict size caps / Subscriptions' },
+                { f: 'Offline Capabilities', local: 'Works fully offline', other: 'Requires internet connection' }
+              ].map((row, idx) => (
+                <div key={idx} className="grid grid-cols-3 p-4 border-b border-slate-100 dark:border-white/5 last:border-b-0 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <div className="font-semibold text-slate-800 dark:text-white">{row.f}</div>
+                  <div className="text-emerald-600 dark:text-emerald-400 font-medium">✓ {row.local}</div>
+                  <div className="text-slate-400">✗ {row.other}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -421,7 +423,7 @@ export default function Home() {
               Because all image conversion, B&W scan processing, watermark rendering, and annotations are executed entirely within local RAM memory in the client browser, your company remains fully compliant with stringent global regulatory requirements.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               { title: 'GDPR Compliant', desc: 'No cookie tracking or personal data collection.' },
               { title: 'HIPAA Standard', desc: 'Medical records and documents never leave client device.' },

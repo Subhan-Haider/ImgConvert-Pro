@@ -330,8 +330,8 @@ export default function Blog() {
             </div>
 
             {/* Filter controls */}
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 mb-12 w-full">
+              <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap hide-scrollbar max-w-full w-full pb-1 sm:pb-0">
                 {categories.map(cat => (
                   <button
                     key={cat}

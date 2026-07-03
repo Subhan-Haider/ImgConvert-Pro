@@ -21,7 +21,7 @@ interface FormatSelectorProps {
 
 export function FormatSelector({ value, onChange }: FormatSelectorProps) {
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="flex flex-wrap gap-2">
       {FORMATS.map(f => (
         <button
           key={f.value}

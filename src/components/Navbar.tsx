@@ -32,7 +32,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map(l => {
               const baseClass = "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200";
               const inactiveClass = "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5";
@@ -73,7 +73,7 @@ export function Navbar() {
             </Link>
             {/* Mobile hamburger */}
             <button
-              className="md:hidden p-2 rounded-lg bg-black/5 dark:bg-white/10 text-slate-600 dark:text-slate-300"
+              className="lg:hidden p-2 rounded-lg bg-black/5 dark:bg-white/10 text-slate-600 dark:text-slate-300"
               onClick={() => setOpen(o => !o)}
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             >
@@ -85,7 +85,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-black/5 dark:border-white/5 bg-white/95 dark:bg-surface-900/95 backdrop-blur-xl px-4 py-4 space-y-1">
+        <div className="lg:hidden border-t border-black/5 dark:border-white/5 bg-white/95 dark:bg-surface-900/95 backdrop-blur-xl px-4 py-4 space-y-1">
           {NAV_LINKS.map(l => {
             const baseClass = "block px-4 py-2.5 rounded-lg text-sm font-medium transition-all";
             const inactiveClass = "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5";

@@ -453,25 +453,27 @@ export default function Features() {
                 How We Differ From Server-Based Platforms
               </h2>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900 shadow-lg backdrop-blur">
-              <div className="grid grid-cols-3 border-b border-slate-200 dark:border-white/10 p-4 font-bold text-xs sm:text-sm text-slate-800 dark:text-white bg-slate-100/50 dark:bg-slate-900/60">
-                <div>Metric</div>
-                <div className="text-primary-600 dark:text-primary-400 flex items-center gap-1.5"><Sparkles size={14} /> ImgConvert Pro</div>
-                <div className="text-slate-500">Standard Web Apps</div>
-              </div>
-              {[
-                { m: 'Data Protection',   local: '100% Private (No uploads)',   other: 'Requires cloud upload' },
-                { m: 'Processing Speeds', local: 'Instant (GPU-Accelerated)',    other: 'Subject to API wait queues' },
-                { m: 'Size Constraints',  local: 'Unlimited Files & pages',      other: 'Strict caps or paywalls' },
-                { m: 'Offline Workflows', local: 'Works completely offline',      other: 'Terminates without internet' },
-                { m: 'Audio Privacy',     local: 'Recordings never leave device', other: 'Audio routed to remote AI API' },
-              ].map((row, idx) => (
-                <div key={idx} className="grid grid-cols-3 p-4 border-b border-slate-100 dark:border-white/5 last:border-b-0 text-xs sm:text-sm text-slate-600 dark:text-slate-350">
-                  <div className="font-semibold text-slate-800 dark:text-white">{row.m}</div>
-                  <div className="text-emerald-600 dark:text-emerald-400 font-medium">✓ {row.local}</div>
-                  <div className="text-slate-400">✗ {row.other}</div>
+            <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900 shadow-lg backdrop-blur overflow-x-auto hide-scrollbar">
+              <div className="min-w-[600px]">
+                <div className="grid grid-cols-3 border-b border-slate-200 dark:border-white/10 p-4 font-bold text-xs sm:text-sm text-slate-800 dark:text-white bg-slate-100/50 dark:bg-slate-900/60">
+                  <div>Metric</div>
+                  <div className="text-primary-600 dark:text-primary-400 flex items-center gap-1.5"><Sparkles size={14} /> ImgConvert Pro</div>
+                  <div className="text-slate-500">Standard Web Apps</div>
                 </div>
-              ))}
+                {[
+                  { m: 'Data Protection',   local: '100% Private (No uploads)',   other: 'Requires cloud upload' },
+                  { m: 'Processing Speeds', local: 'Instant (GPU-Accelerated)',    other: 'Subject to API wait queues' },
+                  { m: 'Size Constraints',  local: 'Unlimited Files & pages',      other: 'Strict caps or paywalls' },
+                  { m: 'Offline Workflows', local: 'Works completely offline',      other: 'Terminates without internet' },
+                  { m: 'Audio Privacy',     local: 'Recordings never leave device', other: 'Audio routed to remote AI API' },
+                ].map((row, idx) => (
+                  <div key={idx} className="grid grid-cols-3 p-4 border-b border-slate-100 dark:border-white/5 last:border-b-0 text-xs sm:text-sm text-slate-600 dark:text-slate-350">
+                    <div className="font-semibold text-slate-800 dark:text-white">{row.m}</div>
+                    <div className="text-emerald-600 dark:text-emerald-400 font-medium">✓ {row.local}</div>
+                    <div className="text-slate-400">✗ {row.other}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
