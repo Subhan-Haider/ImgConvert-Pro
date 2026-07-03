@@ -152,7 +152,7 @@ const ARTICLES: Article[] = [
     author: 'Subhan Haider',
     authorRole: 'Founder & Lead Architect',
     summary: 'Explore how CRF-based H.264 encoding, the ultrafast WASM preset, and palette-optimized GIF generation work inside a browser-native FFmpeg pipeline.',
-    coverImage: 'https://images.unsplash.com/photo-1536240478700-b869ad10a2eb?auto=format&fit=crop&w=800&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=80',
     content: [
       'One of the most powerful features in browser-native video processing is CRF (Constant Rate Factor) compression. CRF controls the quality-to-size tradeoff in H.264 encoding — lower values mean higher quality and larger files, while higher values sacrifice quality for smaller file sizes. The default CRF of 23 balances both beautifully for most use cases.',
       'In a browser WASM environment, encoding speed is paramount because the CPU thread budget is more constrained than a native desktop environment. ImgConvert Pro uses the ultrafast preset to dramatically reduce encoding time at the cost of a slightly larger output file — an ideal tradeoff when working in-browser.',
