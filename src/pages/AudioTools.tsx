@@ -451,7 +451,7 @@ export default function AudioTools() {
       if (code !== 0) throw new Error(`FFmpeg exit code ${code}`);
 
       const fileData = await ffmpeg.readFile(outputName);
-      const data = new Uint8Array(fileData as ArrayBuffer);
+      const data = new Uint8Array(fileData as unknown as ArrayBuffer);
       const mimeMap = { mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', flac: 'audio/flac' };
       const url = URL.createObjectURL(new Blob([data.buffer], { type: mimeMap[outputFormat] }));
 
@@ -499,7 +499,7 @@ export default function AudioTools() {
   // ─────────────────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 text-slate-900 dark:text-slate-100">
-      <ToastContainer toasts={toasts} removeToast={removeToast} />
+      <ToastContainer toasts={toasts} onRemove={removeToast} />
 
       {/* Background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">

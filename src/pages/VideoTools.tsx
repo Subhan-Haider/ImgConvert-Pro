@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
-import { Video, ArrowRight, Play, Download, Trash2, Settings2, RefreshCw } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Video, ArrowRight, Download, Trash2, Settings2, RefreshCw } from 'lucide-react';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { Button } from '../components/Button';
@@ -185,7 +185,7 @@ export default function VideoTools() {
       }
 
       const fileData = await ffmpeg.readFile(outputName);
-      const data = new Uint8Array(fileData as ArrayBuffer);
+      const data = new Uint8Array(fileData as unknown as ArrayBuffer);
       
       const type = outputFormat === 'gif' ? 'image/gif' : outputFormat === 'mp3' ? 'audio/mpeg' : `video/${outputFormat}`;
       const url = URL.createObjectURL(new Blob([data.buffer], { type }));
@@ -202,7 +202,7 @@ export default function VideoTools() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <ToastContainer toasts={toasts} removeToast={removeToast} />
+      <ToastContainer toasts={toasts} onRemove={removeToast} />
       
       <div className="flex items-center gap-3 mb-6">
         <div className="p-3 bg-blue-100 dark:bg-blue-500/20 rounded-xl text-blue-600 dark:text-blue-400">

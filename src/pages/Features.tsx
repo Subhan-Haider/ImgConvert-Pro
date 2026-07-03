@@ -3,8 +3,8 @@ import {
   Layers, ShieldCheck, FileImage, Download, Type, Edit3, Sparkles, Move,
   FileText, Languages, Stamp, Scissors, Contrast,
   RefreshCw, FileDown, Settings, Check, Settings2,
-  ArrowRight, Globe, Lock, Cpu, Crop, Square, Video,
-  Mic, Wand2, Waves, Volume2, VolumeX, Music, Zap
+  Globe, Lock, Cpu, Crop, Square, Video,
+  Mic, Wand2, Waves, Volume2, VolumeX, Music
 } from 'lucide-react';
 import { Card } from '../components/Card';
 import { Link } from 'react-router-dom';

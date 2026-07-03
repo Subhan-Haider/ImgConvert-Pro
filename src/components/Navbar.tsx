@@ -5,7 +5,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { useTheme } from '../hooks/useTheme';
 import { clsx } from 'clsx';
 
-const NAV_LINKS = [
+const NAV_LINKS: { to: string; label: string; external?: boolean }[] = [
   { to: '/', label: 'Home' },
   { to: '/converter', label: 'Converter' },
   { to: '/pdf-tools', label: 'PDF Tools' },
