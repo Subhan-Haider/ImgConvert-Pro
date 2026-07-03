@@ -86,7 +86,18 @@ export default function Home() {
           <div className="mt-8 flex justify-center items-center gap-2 px-4 animate-fade-in" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>
             <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">Also available for Desktop:</span>
             <a href="https://apps.microsoft.com/detail/9N258RP6WM0Z?hl=en-us&gl=CA&ocid=pdpshare" target="_blank" rel="noopener noreferrer" className="hover:scale-105 transition-transform duration-300 inline-block">
-              <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from Microsoft Store" className="h-10 sm:h-12 drop-shadow-sm" />
+              <div className="flex items-center gap-3 bg-[#111111] hover:bg-[#1c1c1c] border border-white/10 hover:border-white/20 transition-all px-4 py-3 rounded-xl shadow-lg shadow-black/20">
+                <div className="grid grid-cols-2 gap-[2.5px] w-6 h-6 shrink-0">
+                  <div className="bg-[#f25022] rounded-[1px]"></div>
+                  <div className="bg-[#7fba00] rounded-[1px]"></div>
+                  <div className="bg-[#00a4ef] rounded-[1px]"></div>
+                  <div className="bg-[#ffb900] rounded-[1px]"></div>
+                </div>
+                <div>
+                  <p className="text-[10px] text-slate-400 leading-none mb-1">Download from the</p>
+                  <p className="text-sm font-bold text-white leading-none">Microsoft Store</p>
+                </div>
+              </div>
             </a>
           </div>
         </div>

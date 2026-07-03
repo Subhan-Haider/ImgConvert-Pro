@@ -18,7 +18,18 @@ export function Footer() {
               <a href="tel:+13019660366" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">301-966-0366</a>
             </address>
             <a href="https://apps.microsoft.com/detail/9N258RP6WM0Z?hl=en-us&gl=CA&ocid=pdpshare" target="_blank" rel="noopener noreferrer" className="hover:scale-105 transition-transform duration-300 inline-block mt-1">
-              <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from Microsoft Store" className="h-10 drop-shadow-sm" />
+              <div className="flex items-center gap-3 bg-[#111111] hover:bg-[#1c1c1c] border border-white/10 transition-colors px-4 py-2.5 rounded-xl">
+                <div className="grid grid-cols-2 gap-[2px] w-[22px] h-[22px] shrink-0">
+                  <div className="bg-[#f25022] rounded-[1px]"></div>
+                  <div className="bg-[#7fba00] rounded-[1px]"></div>
+                  <div className="bg-[#00a4ef] rounded-[1px]"></div>
+                  <div className="bg-[#ffb900] rounded-[1px]"></div>
+                </div>
+                <div>
+                  <p className="text-[10px] text-slate-400 leading-none mb-0.5">Download from the</p>
+                  <p className="text-sm font-bold text-white leading-none">Microsoft Store</p>
+                </div>
+              </div>
             </a>
           </div>
 

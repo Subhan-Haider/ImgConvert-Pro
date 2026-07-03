@@ -82,9 +82,16 @@ export default function About() {
             <div className="w-full flex flex-col items-center">
               <div className="w-28 h-28 rounded-2xl bg-gradient-to-br from-primary-500 to-violet-500 p-1 mb-6 shadow-2xl shadow-primary-500/30">
                 <img 
-                  src="https://github.com/Subhan-Haider.png" 
+                  src="https://avatars.githubusercontent.com/Subhan-Haider" 
                   alt="Subhan Haider" 
                   className="w-full h-full object-cover rounded-[14px] bg-white dark:bg-surface-900"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    const parent = e.currentTarget.parentElement;
+                    if (parent) {
+                      parent.innerHTML = '<div style="width:100%;height:100%;border-radius:14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:white;font-family:sans-serif">S</div>';
+                    }
+                  }}
                 />
               </div>
               <h3 className="font-display font-black text-3xl mb-2 text-slate-900 dark:text-white">Subhan Haider</h3>

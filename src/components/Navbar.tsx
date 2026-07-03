@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { to: '/converter', label: 'Converter' },
   { to: '/pdf-tools', label: 'PDF Tools' },
   { to: '/video-tools', label: 'Video Tools' },
+  { to: '/audio-tools', label: 'Audio Tools' },
   { to: '/features', label: 'Features' },
   { to: '/blog', label: 'Blog' },
   { to: '/about', label: 'About' },
@@ -24,7 +25,7 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 font-display font-bold text-xl">
+          <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 font-display font-bold text-xl">
             <img src="/favicon.svg" alt="ImgConvert Pro Logo" className="w-8 h-8 drop-shadow-sm" />
             <span className="gradient-text">ImgConvert</span>
             <span className="text-xs bg-primary-500/10 dark:bg-primary-500/20 text-primary-600 dark:text-primary-300 px-1.5 py-0.5 rounded-md font-semibold">PRO</span>

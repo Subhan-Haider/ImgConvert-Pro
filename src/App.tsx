@@ -11,6 +11,7 @@ const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PdfTools = lazy(() => import('./pages/PdfTools'));
 const VideoTools = lazy(() => import('./pages/VideoTools'));
+const AudioTools = lazy(() => import('./pages/AudioTools'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -34,6 +35,7 @@ function App() {
             <Route path="converter" element={<Converter />} />
             <Route path="pdf-tools" element={<PdfTools />} />
             <Route path="video-tools" element={<VideoTools />} />
+            <Route path="audio-tools" element={<AudioTools />} />
             <Route path="features" element={<Features />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
