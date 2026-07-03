@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, FileImage, FileText, ShieldCheck, Zap, Lock, Sparkles, Wand2, Layers, CheckCircle2, Video, Mic } from 'lucide-react';
+import { ArrowRight, FileImage, FileText, ShieldCheck, Zap, Lock, Sparkles, Wand2, Layers, CheckCircle2, Video, Mic, BookOpen, Calendar, Clock } from 'lucide-react';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -432,6 +432,88 @@ export default function Home() {
                 <div className="font-bold text-slate-900 dark:text-white text-sm mb-1">{item.title}</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{item.desc}</div>
               </div>
+            ))}
+          </div>
+        </div>
+        </div>
+
+        {/* Latest from the Blog Section */}
+        <div className="mb-28 max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-12 px-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-600 dark:text-primary-400 text-xs font-semibold mb-4">
+                <BookOpen size={14} />
+                <span>Knowledge Base</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2">
+                Latest from the Blog
+              </h2>
+              <p className="text-slate-600 dark:text-slate-400">
+                Insights, updates, and tutorials on browser privacy and media processing.
+              </p>
+            </div>
+            <Link to="/blog">
+              <button className="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-bold text-sm transition-colors border border-slate-200 dark:border-white/5 flex items-center gap-2">
+                View All Articles <ArrowRight size={16} />
+              </button>
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 px-4">
+            {[
+              {
+                id: 'audio-noise-removal-browser',
+                title: 'Removing Background Noise from Audio Recordings Entirely in Your Browser',
+                category: 'Audio',
+                date: 'Jul 01, 2026',
+                readTime: '7 min read',
+                cover: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80'
+              },
+              {
+                id: 'video-converter-browser',
+                title: 'How to Convert Any Video Format Directly in Your Browser — No Software Needed',
+                category: 'Video',
+                date: 'Jun 20, 2026',
+                readTime: '6 min read',
+                cover: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80'
+              },
+              {
+                id: 'local-first-pdf',
+                title: 'The Ultimate Guide to Local-First PDF Editing: Privacy in the Browser',
+                category: 'Privacy',
+                date: 'May 18, 2026',
+                readTime: '5 min read',
+                cover: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80'
+              }
+            ].map(article => (
+              <Link to={`/blog?id=${article.id}`} key={article.id} className="block group">
+                <div className="h-full bg-white dark:bg-slate-900 rounded-[20px] border border-slate-200 dark:border-white/5 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-500/10 flex flex-col">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-950">
+                    <img 
+                      src={article.cover} 
+                      alt={article.title} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100" 
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/50 backdrop-blur text-white border border-white/20">
+                        {article.category}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6 flex flex-col flex-grow">
+                    <div className="flex items-center gap-3 text-slate-500 dark:text-slate-450 text-xs mb-3 font-medium">
+                      <div className="flex items-center gap-1"><Calendar size={12} /> {article.date}</div>
+                      <div className="flex items-center gap-1"><Clock size={12} /> {article.readTime}</div>
+                    </div>
+                    <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-snug line-clamp-3 mb-4">
+                      {article.title}
+                    </h3>
+                    <div className="mt-auto flex items-center text-primary-600 dark:text-primary-400 font-semibold text-sm">
+                      Read Article <ArrowRight size={14} className="ml-1.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
