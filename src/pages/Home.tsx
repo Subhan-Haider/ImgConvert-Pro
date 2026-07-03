@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, FileImage, FileText, ShieldCheck, Zap, Lock, Sparkles, Wand2, Layers, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, FileImage, FileText, ShieldCheck, Zap, Lock, Sparkles, Wand2, Layers, CheckCircle2, Video, Mic } from 'lucide-react';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -65,7 +65,7 @@ export default function Home() {
           </h1>
           
           <p className="text-base sm:text-xl text-slate-600 dark:text-slate-400 mb-10 sm:mb-12 max-w-2xl mx-auto leading-relaxed px-4">
-            Professional-grade image conversion, PDF annotation, and document manipulation—all running completely private and lightning-fast directly in your browser.
+            Professional-grade image conversion, PDF annotation, video processing, and AI audio noise removal—all running completely private and lightning-fast directly in your browser.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-4">
@@ -134,7 +134,7 @@ export default function Home() {
                   Drag & drop your file here, or <span className="text-primary-600 dark:text-primary-400 underline">browse</span>
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-                  Supports PDF, PNG, JPG, JPEG, WEBP, AVIF, SVG, ICO, BMP, TIFF, DNG, PSD
+                  Supports PDF, Images, Video, and Audio formats
                 </p>
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function Home() {
             Supported Formats & Containers
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 px-4">
-            {['PDF', 'PNG', 'JPG', 'WEBP', 'AVIF', 'SVG', 'ICO', 'BMP', 'TIFF', 'DNG', 'PSD'].map((fmt, idx) => (
+            {['PDF', 'PNG', 'JPG', 'WEBP', 'MP4', 'WEBM', 'MP3', 'WAV', 'AVIF', 'SVG'].map((fmt, idx) => (
               <span key={idx} className="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 font-mono text-xs font-bold text-slate-700 dark:text-slate-300 shadow-sm hover:scale-105 transition-transform">
                 .{fmt.toLowerCase()}
               </span>
@@ -194,6 +194,51 @@ export default function Home() {
                 </p>
                 <div className="flex items-center text-violet-600 dark:text-violet-400 font-semibold group-hover:translate-x-2 transition-transform text-sm sm:text-base">
                   Explore Image Converter <ArrowRight size={18} className="ml-2" />
+                </div>
+              </div>
+            </div>
+          </Link>
+
+          {/* Video Tools Card */}
+          <Link to="/video-tools" className="block group">
+            <div className="h-full relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-500/20 to-transparent hover:from-blue-500/50 transition-all duration-500">
+              <div className="h-full bg-white dark:bg-slate-900 rounded-[14px] p-6 sm:p-8 relative overflow-hidden border border-slate-200 dark:border-white/5">
+                <div className="absolute -top-10 -right-10 p-8 opacity-5 dark:opacity-10 group-hover:opacity-10 dark:group-hover:opacity-[0.15] group-hover:scale-110 transition-all duration-500 text-blue-500 dark:text-blue-400">
+                  <Video size={200} />
+                </div>
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-500/10 dark:bg-blue-500/20 flex items-center justify-center mb-6 border border-blue-500/20 dark:border-blue-500/30 text-blue-600 dark:text-blue-400">
+                  <Video size={24} className="sm:w-7 sm:h-7" />
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">Video Processing Suite</h3>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  Convert, trim, compress, and apply filters to videos entirely in your browser using WebAssembly. High performance, zero server uploads.
+                </p>
+                <div className="flex items-center text-blue-600 dark:text-blue-400 font-semibold group-hover:translate-x-2 transition-transform text-sm sm:text-base">
+                  Explore Video Tools <ArrowRight size={18} className="ml-2" />
+                </div>
+              </div>
+            </div>
+          </Link>
+
+          {/* Audio Tools Card */}
+          <Link to="/audio-tools" className="block group">
+            <div className="h-full relative p-[2px] rounded-2xl bg-gradient-to-b from-rose-500/20 to-transparent hover:from-rose-500/50 transition-all duration-500">
+              <div className="h-full bg-white dark:bg-slate-900 rounded-[14px] p-6 sm:p-8 relative overflow-hidden border border-slate-200 dark:border-white/5">
+                <div className="absolute -top-10 -right-10 p-8 opacity-5 dark:opacity-10 group-hover:opacity-10 dark:group-hover:opacity-[0.15] group-hover:scale-110 transition-all duration-500 text-rose-500 dark:text-rose-400">
+                  <Mic size={200} />
+                </div>
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-rose-500/10 dark:bg-rose-500/20 flex items-center justify-center mb-6 border border-rose-500/20 dark:border-rose-500/30 text-rose-600 dark:text-rose-400">
+                  <Mic size={24} className="sm:w-7 sm:h-7" />
+                </div>
+                <div className="flex items-center gap-2 mb-3 sm:mb-4">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">AI Audio Denoiser</h3>
+                  <span className="text-[10px] bg-rose-500 text-white px-2 py-0.5 rounded-full font-bold">NEW</span>
+                </div>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  Remove background hiss, hum, and noise from any audio recording using an intelligent multi-stage filter chain. 100% private.
+                </p>
+                <div className="flex items-center text-rose-600 dark:text-rose-400 font-semibold group-hover:translate-x-2 transition-transform text-sm sm:text-base">
+                  Explore Audio Tools <ArrowRight size={18} className="ml-2" />
                 </div>
               </div>
             </div>
