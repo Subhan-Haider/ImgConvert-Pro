@@ -10,6 +10,8 @@ const FORMATS: { value: OutputFormat; label: string }[] = [
   { value: 'ico',  label: 'ICO – Icon' },
   { value: 'bmp',  label: 'BMP – Bitmap' },
   { value: 'tiff', label: 'TIFF – Print' },
+  { value: 'dng',  label: 'DNG – Raw' },
+  { value: 'psd',  label: 'PSD – Photoshop' },
 ];
 
 interface FormatSelectorProps {

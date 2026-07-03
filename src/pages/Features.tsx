@@ -122,7 +122,7 @@ const ALL_FEATURES: FeatureItem[] = [
     color: 'purple',
     title: 'PDF to High-Res Images',
     desc: 'Convert PDF document pages to crisp, clear images with full quality optimization sliders.',
-    details: ['Exports to PNG, JPEG, WebP, BMP, GIF, TIFF', 'Automatic background multi-page renders', 'Lossless quality preserves', 'Real-time extraction logs']
+    details: ['Exports to PNG, JPEG, WebP, BMP, GIF, TIFF, DNG, PSD', 'Automatic background multi-page renders', 'Lossless quality preserves', 'Real-time extraction logs']
   },
 
   // --- Image Tools ---
@@ -132,7 +132,7 @@ const ALL_FEATURES: FeatureItem[] = [
     color: 'violet',
     title: 'Batch Format Conversion',
     desc: 'Convert hundreds of images simultaneously. Optimized for modern format extensions.',
-    details: ['Supports PNG, JPEG, WEBP, AVIF', 'Includes legacy SVG, ICO, BMP, TIFF, GIF', 'Performs operations in parallel threads', 'Generates single ZIP archives']
+    details: ['Supports PNG, JPEG, WEBP, AVIF', 'Includes legacy SVG, ICO, BMP, TIFF, GIF, DNG, PSD', 'Performs operations in parallel threads', 'Generates single ZIP archives']
   },
   {
     icon: Settings2,

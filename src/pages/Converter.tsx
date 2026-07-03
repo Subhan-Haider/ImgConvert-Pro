@@ -12,6 +12,7 @@ import { ProgressBar } from '../components/ProgressBar';
 import { ToastContainer } from '../components/Toast';
 import { formatFileSize } from '../utils/imageConverter';
 import type { ConversionSettings } from '../types';
+import { Toggle } from '../components/Toggle';
 
 // ── Slider helper ────────────────────────────────────────────────────────────
 function Slider({ label, id, min, max, value, onChange, unit = '%' }: {
@@ -28,23 +29,6 @@ function Slider({ label, id, min, max, value, onChange, unit = '%' }: {
         onChange={e => onChange(Number(e.target.value))}
         className="w-full h-1.5 rounded-full accent-primary-500" />
     </div>
-  );
-}
-
-// ── Toggle helper ────────────────────────────────────────────────────────────
-function Toggle({ label, checked, onChange, ariaLabel }: { label: string; checked: boolean; onChange: (v: boolean) => void; ariaLabel?: string }) {
-  return (
-    <button
-      type="button"
-      onClick={() => onChange(!checked)}
-      aria-label={ariaLabel || label || "Toggle selection"}
-      className="flex items-center gap-2 cursor-pointer group focus:outline-none"
-    >
-      <div className={`relative w-9 h-5 rounded-full transition-colors duration-200 ${checked ? 'bg-primary-500' : 'bg-slate-400 dark:bg-slate-600'}`}>
-        <div className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${checked ? 'translate-x-4' : 'translate-x-0'}`} />
-      </div>
-      {label && <span className="text-xs text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:text-white transition-colors">{label}</span>}
-    </button>
   );
 }
 
@@ -243,10 +227,10 @@ export default function Converter() {
                 className="w-full bg-black/5 dark:bg-surface-800 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-white"
               >
                 <option value="none">Original Size</option>
-                <option value="custom">Custom Size (Free Resize)</option>
-                <option value="fit">Fit (Maintain Aspect)</option>
+                <option value="custom">Custom Size (Pad with Background)</option>
+                <option value="stretch">Custom Size (Stretch / Distort)</option>
+                <option value="fit">Fit within Bounds (No Padding)</option>
                 <option value="fill">Fill (Crop)</option>
-                <option value="stretch">Stretch / Distort</option>
                 <option value="circular">Circular Crop</option>
               </select>
             </div>
@@ -263,6 +247,14 @@ export default function Converter() {
                 ))}
               </div>
             )}
+
+            <div className="flex items-center justify-between mt-5 pt-4 border-t border-slate-200 dark:border-slate-700/50">
+              <div>
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Auto-Crop Padding</h4>
+                <p className="text-xs text-slate-500">Trim white/transparent borders automatically</p>
+              </div>
+              <Toggle id="autoCrop" checked={settings.autoCrop} onChange={v => upd('autoCrop', v)} />
+            </div>
           </Card>
 
           {/* Filters */}

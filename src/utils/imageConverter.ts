@@ -18,7 +18,7 @@ function detectFormat(filename: string, mimeType: string): string {
   const ext = filename.split('.').pop()?.toLowerCase() ?? '';
   const map: Record<string, string> = {
     png:'png', jpg:'jpg', jpeg:'jpeg', webp:'webp',
-    bmp:'bmp', gif:'gif', tiff:'tiff', svg:'svg', avif:'avif', heic:'heic',
+    bmp:'bmp', gif:'gif', tiff:'tiff', dng:'dng', psd:'psd', svg:'svg', avif:'avif', heic:'heic',
   };
   return map[ext] || mimeType.split('/')[1] || 'unknown';
 }
@@ -46,7 +46,7 @@ function getMimeType(format: string): string {
   const map: Record<string, string> = {
     png:'image/png', jpg:'image/jpeg', webp:'image/webp',
     svg:'image/svg+xml', bmp:'image/bmp', gif:'image/gif',
-    ico:'image/png', avif:'image/avif', tiff:'image/tiff',
+    ico:'image/png', avif:'image/avif', tiff:'image/tiff', dng:'image/x-adobe-dng', psd:'image/vnd.adobe.photoshop',
     pdf:'application/pdf',
   };
   return map[normalizeFormat(format)] ?? 'image/png';
@@ -120,6 +120,46 @@ export async function loadPdfPages(file: File): Promise<ImageFile[]> {
   return pages;
 }
 
+// ─── Auto-Crop Helper ───────────────────────────────────────────────────────────
+function getCropBounds(img: HTMLImageElement | HTMLCanvasElement, tolerance: number = 15) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  canvas.width = img.width; canvas.height = img.height;
+  ctx.drawImage(img, 0, 0);
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const width = canvas.width, height = canvas.height;
+
+  let top = 0, bottom = height - 1, left = 0, right = width - 1;
+  const isBg = (r: number, g: number, b: number, a: number) => a === 0 || (r >= 255 - tolerance && g >= 255 - tolerance && b >= 255 - tolerance);
+
+  outerTop: for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (!isBg(data[i], data[i+1], data[i+2], data[i+3])) { top = y; break outerTop; }
+    }
+  }
+  outerBottom: for (let y = height - 1; y >= top; y--) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (!isBg(data[i], data[i+1], data[i+2], data[i+3])) { bottom = y; break outerBottom; }
+    }
+  }
+  outerLeft: for (let x = 0; x < width; x++) {
+    for (let y = top; y <= bottom; y++) {
+      const i = (y * width + x) * 4;
+      if (!isBg(data[i], data[i+1], data[i+2], data[i+3])) { left = x; break outerLeft; }
+    }
+  }
+  outerRight: for (let x = width - 1; x >= left; x--) {
+    for (let y = top; y <= bottom; y++) {
+      const i = (y * width + x) * 4;
+      if (!isBg(data[i], data[i+1], data[i+2], data[i+3])) { right = x; break outerRight; }
+    }
+  }
+  if (bottom < top || right < left) return { sx: 0, sy: 0, sw: width, sh: height };
+  return { sx: left, sy: top, sw: right - left + 1, sh: bottom - top + 1 };
+}
+
 // ─── Core Converter ─────────────────────────────────────────────────────────────
 export function convertImage(
   imageData: ImageFile,
@@ -134,26 +174,46 @@ export function convertImage(
       resizeWidth, resizeHeight,
       brightness, contrast, saturation, grayscale, sepia, sharpening,
       addWatermark, watermarkText, watermarkPosition, watermarkColor, watermarkOpacity,
-      backgroundColor,
+      backgroundColor, autoCrop,
     } = settings;
+
+    let sourceImage: HTMLImageElement | HTMLCanvasElement = imageData.image;
+    let sourceWidth = imageData.width;
+    let sourceHeight = imageData.height;
+
+    if (autoCrop) {
+      const bounds = getCropBounds(sourceImage);
+      if (bounds.sw !== sourceWidth || bounds.sh !== sourceHeight) {
+        const cropCanvas = document.createElement('canvas');
+        cropCanvas.width = bounds.sw; cropCanvas.height = bounds.sh;
+        const cCtx = cropCanvas.getContext('2d')!;
+        cCtx.drawImage(sourceImage, bounds.sx, bounds.sy, bounds.sw, bounds.sh, 0, 0, bounds.sw, bounds.sh);
+        sourceImage = cropCanvas;
+        sourceWidth = bounds.sw;
+        sourceHeight = bounds.sh;
+      }
+    }
 
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d')!;
 
     // ── Dimensions ──────────────────────────────────────────────────────────────
-    let fw = resizeWidth  || imageData.width;
-    let fh = resizeHeight || imageData.height;
+    let fw = resizeWidth  || sourceWidth;
+    let fh = resizeHeight || sourceHeight;
 
     if (resizeMode === 'fit' && (resizeWidth || resizeHeight)) {
-      const s = Math.min((resizeWidth || Infinity) / imageData.width, (resizeHeight || Infinity) / imageData.height);
-      fw = Math.round(imageData.width * s); fh = Math.round(imageData.height * s);
+      const s = Math.min((resizeWidth || Infinity) / sourceWidth, (resizeHeight || Infinity) / sourceHeight);
+      fw = Math.round(sourceWidth * s); fh = Math.round(sourceHeight * s);
+    } else if (resizeMode === 'fit-no-pad' && (resizeWidth || resizeHeight)) {
+      const s = Math.min((resizeWidth || sourceWidth) / sourceWidth, (resizeHeight || sourceHeight) / sourceHeight);
+      fw = Math.round(sourceWidth * s); fh = Math.round(sourceHeight * s);
     } else if (resizeMode === 'fill' && (resizeWidth || resizeHeight)) {
-      const s = Math.max((resizeWidth || 0) / imageData.width, (resizeHeight || 0) / imageData.height);
-      fw = Math.round(imageData.width * s); fh = Math.round(imageData.height * s);
+      const s = Math.max((resizeWidth || 0) / sourceWidth, (resizeHeight || 0) / sourceHeight);
+      fw = Math.round(sourceWidth * s); fh = Math.round(sourceHeight * s);
     } else if (resizeMode === 'circular' && resizeWidth && resizeHeight) {
       fw = fh = Math.min(resizeWidth, resizeHeight);
     } else if (resizeMode === 'none') {
-      fw = imageData.width; fh = imageData.height;
+      fw = sourceWidth; fh = sourceHeight;
     }
 
     canvas.width = fw; canvas.height = fh;
@@ -180,19 +240,19 @@ export function convertImage(
 
     // ── Draw image ──────────────────────────────────────────────────────────────
     if (resizeMode === 'fill' && (resizeWidth || resizeHeight)) {
-      const sa = imageData.width / imageData.height;
+      const sa = sourceWidth / sourceHeight;
       const ta = fw / fh;
-      let sx = 0, sy = 0, sw = imageData.width, sh = imageData.height;
-      if (sa > ta) { sw = imageData.height * ta; sx = (imageData.width - sw) / 2; }
-      else         { sh = imageData.width / ta;  sy = (imageData.height - sh) / 2; }
-      ctx.drawImage(imageData.image, sx, sy, sw, sh, 0, 0, fw, fh);
-    } else if ((resizeMode === 'stretch' || resizeMode === 'custom') && resizeWidth && resizeHeight) {
-      ctx.drawImage(imageData.image, 0, 0, fw, fh);
+      let sx = 0, sy = 0, sw = sourceWidth, sh = sourceHeight;
+      if (sa > ta) { sw = sourceHeight * ta; sx = (sourceWidth - sw) / 2; }
+      else         { sh = sourceWidth / ta;  sy = (sourceHeight - sh) / 2; }
+      ctx.drawImage(sourceImage, sx, sy, sw, sh, 0, 0, fw, fh);
+    } else if (resizeMode === 'stretch' && resizeWidth && resizeHeight) {
+      ctx.drawImage(sourceImage, 0, 0, fw, fh);
     } else {
-      const s  = Math.min(fw / imageData.width, fh / imageData.height);
-      const sw = imageData.width * s, sh = imageData.height * s;
+      const s  = Math.min(fw / sourceWidth, fh / sourceHeight);
+      const sw = sourceWidth * s, sh = sourceHeight * s;
       const dx = (fw - sw) / 2, dy = (fh - sh) / 2;
-      ctx.drawImage(imageData.image, dx, dy, sw, sh);
+      ctx.drawImage(sourceImage, dx, dy, sw, sh);
     }
 
     if (resizeMode === 'circular') ctx.restore();

@@ -123,7 +123,7 @@ export default function Home() {
                   Drag & drop your file here, or <span className="text-primary-600 dark:text-primary-400 underline">browse</span>
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-                  Supports PDF, PNG, JPG, JPEG, WEBP, AVIF, SVG, ICO, BMP, TIFF
+                  Supports PDF, PNG, JPG, JPEG, WEBP, AVIF, SVG, ICO, BMP, TIFF, DNG, PSD
                 </p>
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function Home() {
             Supported Formats & Containers
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 px-4">
-            {['PDF', 'PNG', 'JPG', 'WEBP', 'AVIF', 'SVG', 'ICO', 'BMP', 'TIFF'].map((fmt, idx) => (
+            {['PDF', 'PNG', 'JPG', 'WEBP', 'AVIF', 'SVG', 'ICO', 'BMP', 'TIFF', 'DNG', 'PSD'].map((fmt, idx) => (
               <span key={idx} className="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 font-mono text-xs font-bold text-slate-700 dark:text-slate-300 shadow-sm hover:scale-105 transition-transform">
                 .{fmt.toLowerCase()}
               </span>
@@ -414,7 +414,7 @@ export default function Home() {
           <div className="space-y-4">
             {[
               { q: 'Is it safe to upload my sensitive documents?', a: 'Absolutely. We do not upload your files to any servers. All conversion, compression, and PDF editing are completed directly inside your browser using the local WebAssembly and Canvas sandbox.' },
-              { q: 'What image formats do you support?', a: 'We support over 10 different formats including PNG, JPG, JPEG, WEBP, AVIF, PDF, SVG, ICO, BMP, and TIFF for all batch conversion tasks.' },
+              { q: 'What image formats do you support?', a: 'We support over 10 different formats including PNG, JPG, JPEG, WEBP, AVIF, PDF, SVG, ICO, BMP, TIFF, DNG, and PSD for all batch conversion tasks.' },
               { q: 'Are there any file size or conversion limits?', a: 'No! Because everything runs locally using your computer\'s processor rather than a shared server, there are no file size restrictions or page limits.' }
             ].map((faq, idx) => (
               <div key={idx} className="p-6 bg-white/70 dark:bg-slate-900/50 backdrop-blur rounded-2xl border border-slate-200 dark:border-white/5">

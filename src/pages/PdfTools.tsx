@@ -155,7 +155,7 @@ export default function PdfTools() {
   // --- PDF to Images State ---
   const [pdfToImgFile, setPdfToImgFile] = useState<File | null>(null);
   const [pdfToImgPages, setPdfToImgPages] = useState<{ pageNum: number; thumbnail: string; size: number }[]>([]);
-  const [pdfToImgFormat, setPdfToImgFormat] = useState<'png' | 'jpeg' | 'webp' | 'bmp' | 'gif' | 'tiff'>('png');
+  const [pdfToImgFormat, setPdfToImgFormat] = useState<'png' | 'jpeg' | 'webp' | 'bmp' | 'gif' | 'tiff' | 'dng' | 'psd'>('png');
   const [pdfToImgQuality, setPdfToImgQuality] = useState(90);
 
   // --- Images to PDF State ---
@@ -1143,6 +1143,8 @@ export default function PdfTools() {
           else if (pdfToImgFormat === 'bmp') mimeType = 'image/bmp';
           else if (pdfToImgFormat === 'gif') mimeType = 'image/gif';
           else if (pdfToImgFormat === 'tiff') mimeType = 'image/tiff';
+          else if (pdfToImgFormat === 'dng') mimeType = 'image/x-adobe-dng';
+          else if (pdfToImgFormat === 'psd') mimeType = 'image/vnd.adobe.photoshop';
 
           const hasQuality = ['jpeg', 'webp'].includes(pdfToImgFormat);
           const quality = hasQuality ? (pdfToImgQuality / 100) : undefined;
@@ -3552,6 +3554,8 @@ export default function PdfTools() {
                       <option value="bmp">BMP (Bitmap)</option>
                       <option value="gif">GIF (Graphics)</option>
                       <option value="tiff">TIFF (High-End)</option>
+                      <option value="dng">DNG (Raw)</option>
+                      <option value="psd">PSD (Photoshop)</option>
                     </select>
                   </div>
 

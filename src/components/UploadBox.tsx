@@ -62,7 +62,7 @@ export function UploadBox({ onFiles, disabled }: UploadBoxProps) {
       </div>
 
       <div className="px-4 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-slate-300 dark:border-slate-600 text-xs text-slate-600 dark:text-slate-400">
-        PNG · JPG · WEBP · AVIF · PDF · SVG · BMP · TIFF
+        PNG · JPG · WEBP · AVIF · PDF · SVG · BMP · TIFF · DNG · PSD
       </div>
 
       <input

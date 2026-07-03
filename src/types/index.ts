@@ -24,8 +24,8 @@ export interface ConvertedImage {
 }
 
 // ─── Conversion Settings ────────────────────────────────────────────────────────
-export type OutputFormat = 'png' | 'jpg' | 'webp' | 'avif' | 'svg' | 'bmp' | 'tiff' | 'ico' | 'pdf';
-export type ResizeMode   = 'none' | 'fit' | 'fill' | 'stretch' | 'custom' | 'circular';
+export type OutputFormat = 'png' | 'jpg' | 'webp' | 'avif' | 'svg' | 'bmp' | 'tiff' | 'dng' | 'psd' | 'ico' | 'pdf';
+export type ResizeMode   = 'none' | 'fit' | 'fit-no-pad' | 'fill' | 'stretch' | 'custom' | 'circular';
 export type WatermarkPos = 'center' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 export interface ConversionSettings {
@@ -52,6 +52,8 @@ export interface ConversionSettings {
   // Background
   backgroundColor: string;
   removeMetadata: boolean;
+  // Auto-Crop
+  autoCrop: boolean;
 }
 
 export const DEFAULT_SETTINGS: ConversionSettings = {
@@ -73,6 +75,7 @@ export const DEFAULT_SETTINGS: ConversionSettings = {
   watermarkOpacity: 50,
   backgroundColor: 'transparent',
   removeMetadata: true,
+  autoCrop: false,
 };
 
 // ─── Toast ─────────────────────────────────────────────────────────────────────

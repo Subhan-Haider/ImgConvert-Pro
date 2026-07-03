@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/converter', label: 'Converter' },
   { to: '/pdf-tools', label: 'PDF Tools' },
+  { to: '/video-tools', label: 'Video Tools' },
   { to: '/features', label: 'Features' },
   { to: '/blog', label: 'Blog' },
   { to: '/about', label: 'About' },
@@ -31,21 +32,33 @@ export function Navbar() {
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map(l => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.to === '/'}
-                className={({ isActive }) => clsx(
-                  'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
-                  isActive
-                    ? 'bg-primary-500/15 text-primary-600 dark:text-primary-400'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5',
-                )}
-              >
-                {l.label}
-              </NavLink>
-            ))}
+            {NAV_LINKS.map(l => {
+              const baseClass = "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200";
+              const inactiveClass = "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5";
+              const activeClass = "bg-primary-500/15 text-primary-600 dark:text-primary-400";
+              
+              if (l.external) {
+                return (
+                  <a key={l.to} href={l.to} target="_blank" rel="noopener noreferrer" className={clsx(baseClass, inactiveClass)}>
+                    {l.label}
+                  </a>
+                );
+              }
+
+              return (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  end={l.to === '/'}
+                  className={({ isActive }) => clsx(
+                    baseClass,
+                    isActive ? activeClass : inactiveClass
+                  )}
+                >
+                  {l.label}
+                </NavLink>
+              );
+            })}
           </div>
 
           {/* Right side */}
@@ -72,20 +85,34 @@ export function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden border-t border-black/5 dark:border-white/5 bg-white/95 dark:bg-surface-900/95 backdrop-blur-xl px-4 py-4 space-y-1">
-          {NAV_LINKS.map(l => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === '/'}
-              onClick={() => setOpen(false)}
-              className={({ isActive }) => clsx(
-                'block px-4 py-2.5 rounded-lg text-sm font-medium transition-all',
-                isActive ? 'bg-primary-500/15 text-primary-600 dark:text-primary-400' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5',
-              )}
-            >
-              {l.label}
-            </NavLink>
-          ))}
+          {NAV_LINKS.map(l => {
+            const baseClass = "block px-4 py-2.5 rounded-lg text-sm font-medium transition-all";
+            const inactiveClass = "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5";
+            const activeClass = "bg-primary-500/15 text-primary-600 dark:text-primary-400";
+            
+            if (l.external) {
+              return (
+                <a key={l.to} href={l.to} target="_blank" rel="noopener noreferrer" className={clsx(baseClass, inactiveClass)} onClick={() => setOpen(false)}>
+                  {l.label}
+                </a>
+              );
+            }
+
+            return (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.to === '/'}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) => clsx(
+                  baseClass,
+                  isActive ? activeClass : inactiveClass
+                )}
+              >
+                {l.label}
+              </NavLink>
+            );
+          })}
           <div className="pt-4 border-t border-slate-200/50 dark:border-white/5 mt-2">
             <Link
               to="/converter"
