@@ -8,14 +8,24 @@ export function useTheme() {
   });
 
   useEffect(() => {
-    const root = document.documentElement;
+    // 1. Dark mode
     if (isDark) {
-      root.classList.add('dark');
-      root.classList.remove('light');
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
     } else {
-      root.classList.remove('dark');
-      root.classList.add('light');
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
     }
+    
+    // 2. Global UI State
+    try {
+      const anims = localStorage.getItem('imgcon_ui_anims');
+      if (anims === 'false') document.documentElement.classList.add('disable-animations');
+      
+      const compact = localStorage.getItem('imgcon_compact');
+      if (compact === 'true') document.documentElement.classList.add('compact-mode');
+    } catch(e) {}
+    
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 

@@ -61,8 +61,59 @@ export function dataURLtoBlob(dataurl: string): Blob {
   return new Blob([arr], { type: mime });
 }
 
-// ─── Load image from File ───────────────────────────────────────────────────────
-export function loadImageFile(file: File): Promise<ImageFile> {
+import { readPsd, initializeCanvas } from 'ag-psd';
+
+initializeCanvas(
+  (width, height) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    return canvas;
+  },
+  (width, height) => new ImageData(width, height)
+);
+
+export async function loadImageFile(file: File): Promise<ImageFile> {
+  const isPsd = file.name.toLowerCase().endsWith('.psd');
+  
+  if (isPsd) {
+    try {
+      const buffer = await file.arrayBuffer();
+      const psd = readPsd(buffer, { skipLayerImageData: true, skipThumbnail: true });
+      const canvas = document.createElement('canvas');
+      canvas.width = psd.width;
+      canvas.height = psd.height;
+      if (psd.canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx?.drawImage(psd.canvas, 0, 0);
+      } else {
+        // Fallback: fill white if no composite canvas
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, psd.width, psd.height);
+          ctx.fillStyle = '#ff0000';
+          ctx.font = '20px sans-serif';
+          ctx.fillText('Composite image missing in PSD.', 20, 40);
+        }
+      }
+      const dataUrl = canvas.toDataURL('image/png');
+      const img = new Image();
+      await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = rej; img.src = dataUrl; });
+      return {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        file, name: file.name,
+        originalSize: file.size,
+        width: img.width, height: img.height,
+        image: img,
+        format: 'psd',
+        hasTransparency: checkTransparency(img),
+      };
+    } catch (err: any) {
+      throw new Error(`Failed to decode PSD: ${err.message}`);
+    }
+  }
+
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {

@@ -12,7 +12,7 @@ export function validateContact(data: ContactFormData): FormErrors {
 }
 
 export function isValidImageFile(file: File): boolean {
-  return file.type.startsWith('image/') || file.name.endsWith('.svg') || file.name.endsWith('.heic');
+  return file.type.startsWith('image/') || file.name.endsWith('.svg') || file.name.endsWith('.heic') || file.name.endsWith('.psd');
 }
 
 export function isPdfFile(file: File): boolean {

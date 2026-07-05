@@ -11,6 +11,20 @@ export interface ImageFile {
   hasTransparency: boolean;
 }
 
+export interface WindowControls {
+  minimize: () => void;
+  maximize: () => void;
+  close: () => void;
+  selectDirectory: () => Promise<string | null>;
+  showItemInFolder: (path: string) => void;
+  saveFile: (sourcePath: string, defaultName: string) => Promise<string | null>;
+  getPathForFile: (file: File) => string;
+  runOpenConverter: (args: string[]) => Promise<{ success: boolean; output?: string; error?: string; outputPath?: string }>;
+  runFfmpeg: (args: string[]) => Promise<{ success: boolean; output?: string; error?: string; outputPath?: string }>;
+  readFileBase64: (filePath: string) => Promise<{ success: boolean; data?: string; mimeType?: string; error?: string }>;
+  onOpenConverterProgress: (callback: (data: string) => void) => () => void;
+}
+
 export interface ConvertedImage {
   original: ImageFile;
   blob: Blob;
@@ -21,6 +35,7 @@ export interface ConvertedImage {
   height: number;
   url: string;
   serverUrl?: string;
+  windowControls?: WindowControls;
 }
 
 // ─── Conversion Settings ────────────────────────────────────────────────────────
@@ -54,6 +69,8 @@ export interface ConversionSettings {
   removeMetadata: boolean;
   // Auto-Crop
   autoCrop: boolean;
+  // Storage
+  defaultExportPath?: string;
 }
 
 export const DEFAULT_SETTINGS: ConversionSettings = {

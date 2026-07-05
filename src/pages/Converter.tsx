@@ -13,6 +13,7 @@ import { ToastContainer } from '../components/Toast';
 import { formatFileSize } from '../utils/imageConverter';
 import type { ConversionSettings } from '../types';
 import { Toggle } from '../components/Toggle';
+import { useRecentActivity } from '../hooks/useRecentActivity';
 
 // ── Slider helper ────────────────────────────────────────────────────────────
 function Slider({ label, id, min, max, value, onChange, unit = '%' }: {
@@ -36,6 +37,7 @@ export default function Converter() {
   const { images, converted, settings, isProcessing, progress,
           addFiles, removeImage, clearAll, convertAll, updateSetting } = useImageConverter();
   const { toasts, addToast, removeToast } = useToast();
+  const { addActivity } = useRecentActivity();
 
   const [enableFilters, setEnableFilters] = useState(false);
 
@@ -71,6 +73,7 @@ export default function Converter() {
       if (pastedFiles.length > 0) {
         addFiles(pastedFiles, notify);
         addToast(`Pasted ${pastedFiles.length} file(s) ✓`, 'success');
+        addActivity(pastedFiles[0].name + (pastedFiles.length > 1 ? ` (+${pastedFiles.length - 1} more)` : ''), 'Image Converter', '/converter', pastedFiles[0]);
       }
     };
 
@@ -115,17 +118,21 @@ export default function Converter() {
     : 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
-      <div className="mb-8">
-        <h1 className="font-display font-bold text-3xl mb-2">Image Converter</h1>
-        <p className="text-slate-600 dark:text-slate-400">Upload images, configure settings, and download converted files.</p>
-      </div>
+    <div className="flex flex-col lg:flex-row h-full animate-fade-in bg-white dark:bg-surface-950">
+      
+      {/* ── Left: Workspace (Scrollable) ─────────────────────────────────── */}
+      <div className="flex-1 overflow-y-auto custom-sidebar-scrollbar p-6 lg:p-8 min-h-0">
+        <div className="max-w-5xl mx-auto space-y-6">
+          <div className="mb-6">
+            <h1 className="font-display font-bold text-2xl mb-1">Image Converter</h1>
+            <p className="text-sm text-slate-500">Upload images, configure settings, and download converted files.</p>
+          </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        {/* ── Left: Upload + Gallery ────────────────────────────────────────── */}
-        <div className="xl:col-span-2 space-y-6">
           {/* Upload */}
-          <UploadBox onFiles={f => addFiles(f, notify)} disabled={isProcessing} />
+          <UploadBox onFiles={f => {
+            addFiles(f, notify);
+            if (f.length > 0) addActivity(f[0].name + (f.length > 1 ? ` (+${f.length - 1} more)` : ''), 'Image Converter', '/converter', f[0]);
+          }} disabled={isProcessing} />
 
           {/* Image gallery */}
           {images.length > 0 && (
@@ -199,9 +206,11 @@ export default function Converter() {
             </Card>
           )}
         </div>
+      </div>
 
-        {/* ── Right: Settings Panel ─────────────────────────────────────────── */}
-        <div className="space-y-4">
+      {/* ── Right: Settings Panel (Inspector) ───────────────────────────── */}
+      <div className="w-full lg:w-[320px] xl:w-[360px] flex-shrink-0 bg-slate-50/50 dark:bg-slate-900/50 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 overflow-y-auto custom-sidebar-scrollbar p-5 flex flex-col gap-4 min-h-0">
+        <div className="space-y-4 flex-1">
           {/* Format */}
           <Card>
             <h3 className="font-semibold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wide">Export Format</h3>
@@ -303,11 +312,11 @@ export default function Converter() {
           </Card>
 
           {/* Action buttons */}
-          <div className="space-y-3">
+          <div className="space-y-3 mt-auto pt-6 pb-2">
             <Button
               onClick={handleConvert}
               disabled={images.length === 0 || isProcessing}
-              className="w-full py-4 text-base"
+              className="w-full py-4 text-base shadow-lg shadow-primary-500/20"
             >
               {isProcessing ? (
                 <><RefreshCw size={18} className="animate-spin" /> Processing…</>
@@ -318,17 +327,17 @@ export default function Converter() {
 
             {converted.length > 0 && (
               <div className="grid grid-cols-2 gap-2">
-                <Button onClick={handleDownloadIndividual} variant="secondary" className="w-full py-3 text-xs sm:text-sm">
+                <Button onClick={handleDownloadIndividual} variant="secondary" className="w-full py-3 text-xs sm:text-sm shadow-sm">
                   <Download size={14} /> Download Files
                 </Button>
-                <Button onClick={handleDownloadAll} variant="secondary" className="w-full py-3 text-xs sm:text-sm">
+                <Button onClick={handleDownloadAll} variant="secondary" className="w-full py-3 text-xs sm:text-sm shadow-sm">
                   <Download size={14} /> Download ZIP
                 </Button>
               </div>
             )}
 
             {images.length > 0 && (
-              <Button onClick={clearAll} variant="ghost" size="sm" className="w-full text-red-400 hover:text-red-300">
+              <Button onClick={clearAll} variant="ghost" size="sm" className="w-full text-red-500 hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10">
                 <ZapOff size={14} /> Clear Workspace
               </Button>
             )}

@@ -1,25 +1,25 @@
-import { useState, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Video, ArrowRight, Download, Trash2, Settings2, RefreshCw } from 'lucide-react';
-import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { useToast } from '../hooks/useToast';
 import { ToastContainer } from '../components/Toast';
 import { Toggle } from '../components/Toggle';
+import { useRecentActivity } from '../hooks/useRecentActivity';
 
 export default function VideoTools() {
   const { toasts, addToast, removeToast } = useToast();
   const notify = (msg: string, type?: 'success' | 'error' | 'info') => addToast(msg, type);
+  const { addActivity } = useRecentActivity();
 
-  const [loaded, setLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const ffmpegRef = useRef(new FFmpeg());
   const [progress, setProgress] = useState(0);
 
   const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [inputUrl, setInputUrl] = useState<string | null>(null);
   const [outputFormat, setOutputFormat] = useState<'mp4' | 'webm' | 'gif' | 'avi' | 'mp3' | 'mkv' | 'mov' | 'flv'>('mp4');
   const [outputUrl, setOutputUrl] = useState<string | null>(null);
+  const [outputPath, setOutputPath] = useState<string | null>(null);
   const [isConverting, setIsConverting] = useState(false);
 
   // Advanced Settings
@@ -34,167 +34,166 @@ export default function VideoTools() {
   const [grayscale, setGrayscale] = useState(false);
   const [flip, setFlip] = useState(false);
 
-  const loadFfmpeg = async () => {
-    setIsLoading(true);
-    const baseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
-    const ffmpeg = ffmpegRef.current;
-    
-    ffmpeg.on('log', ({ message }) => {
-      console.log(message);
-    });
-
-    ffmpeg.on('progress', ({ progress }) => {
-      setProgress(progress * 100);
-    });
-
-    try {
-      await ffmpeg.load({
-        coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-        wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+  useEffect(() => {
+    if (window.windowControls?.onOpenConverterProgress) {
+      const cleanup = window.windowControls.onOpenConverterProgress((data: string) => {
+        console.log(data);
+        const match = data.match(/time=(\d{2}:\d{2}:\d{2}\.\d{2})/);
+        if (match) {
+           setProgress(p => Math.min(p + 1, 99)); // Faux progress for now
+        }
       });
-      setLoaded(true);
-      notify('FFmpeg Loaded Successfully', 'success');
-    } catch (e) {
-      console.error(e);
-      notify('Failed to load FFmpeg. Check your connection or browser support.', 'error');
-    } finally {
-      setIsLoading(false);
+      return cleanup;
     }
-  };
+  }, []);
 
   const handleConvert = async () => {
     if (!videoFile) return;
-    if (!loaded) await loadFfmpeg();
-
-    const ffmpeg = ffmpegRef.current;
-    if (!ffmpeg.loaded) return;
+    
+    if (!window.windowControls?.runOpenConverter) {
+      notify('Native conversion tool is not available in this environment.', 'error');
+      return;
+    }
 
     setIsConverting(true);
     setProgress(0);
     setOutputUrl(null);
 
-    const ext = videoFile.name.split('.').pop() || 'mp4';
-    const inputName = `input.${ext}`;
-    const outputName = `output.${outputFormat}`;
-
     try {
-      await ffmpeg.writeFile(inputName, await fetchFile(videoFile));
+      const inputPath = window.windowControls?.getPathForFile 
+        ? window.windowControls.getPathForFile(videoFile)
+        : (videoFile as any).path;
 
-      let args: string[] = [];
-
-      if (startTime) {
-        args.push('-ss', startTime);
+      if (!inputPath) {
+        throw new Error("Could not determine file path. Please ensure you are running the desktop app.");
       }
-      if (endTime) {
-        args.push('-to', endTime);
-      }
-
-      args.push('-i', inputName);
-
-      if (outputFormat === 'mp3') {
-        args.push('-vn'); // Disable video
-        args.push('-q:a', '2'); // High quality audio
-      } else if (muteAudio && outputFormat !== 'gif') {
-        args.push('-an');
-      }
-
+      
+      let rawArgs: string[] = [];
       let vfFilters: string[] = [];
       let afFilters: string[] = [];
-      
-      // Speed adjustments
-      if (speed !== '1') {
-        if (outputFormat !== 'mp3') {
-          vfFilters.push(`setpts=${1 / parseFloat(speed)}*PTS`);
-        }
-        if (outputFormat !== 'gif' && !muteAudio) {
-          afFilters.push(`atempo=${speed}`);
-        }
-      }
 
-      // Grayscale
-      if (grayscale && outputFormat !== 'mp3') {
-        vfFilters.push('format=gray');
-      }
+      // Time clipping
+      if (startTime) rawArgs.push('-ss', startTime);
+      if (endTime) rawArgs.push('-to', endTime);
 
-      // Flip Horizontal
-      if (flip && outputFormat !== 'mp3') {
-        vfFilters.push('hflip');
-      }
-
-      if (afFilters.length > 0) {
-        args.push('-filter:a', afFilters.join(','));
-      }
-
-      const needsVideoReencode = (resolution !== 'original' || framerate !== 'original' || speed !== '1' || grayscale || flip || outputFormat === 'gif' || ext !== outputFormat);
-      const needsAudioReencode = (speed !== '1' || ext !== outputFormat);
-
-      // Quality & Speed
-      if (needsVideoReencode && outputFormat !== 'gif' && outputFormat !== 'mp3') {
-        args.push('-crf', quality.toString());
-        // For MP4/H.264 and similar, use ultrafast preset to drastically speed up browser WASM processing
-        args.push('-preset', 'ultrafast');
-      }
-
-      if (resolution !== 'original') {
-        const scaleMap: Record<string, string> = {
-          '1080p': 'scale=1920:1080',
-          '720p': 'scale=1280:720',
-          '480p': 'scale=854:480',
+      // Video Filters
+      if (resolution && resolution !== 'original') {
+        const resMap: Record<string, string> = {
+          '4k': '3840x2160', '1080p': '1920x1080', '720p': '1280x720', '480p': '854x480',
         };
-        if (scaleMap[resolution]) vfFilters.push(scaleMap[resolution]);
-      } else if (needsVideoReencode && outputFormat !== 'gif' && outputFormat !== 'mp3') {
-        // Fix for "width/height not divisible by 2" libx264 crash on original resolution
-        vfFilters.push('scale=trunc(iw/2)*2:trunc(ih/2)*2');
+        if (resMap[resolution]) vfFilters.push(`scale=${resMap[resolution]}`);
       }
 
-      if (framerate !== 'original' && outputFormat !== 'mp3') {
-        args.push('-r', framerate);
+      if (grayscale) vfFilters.push('format=gray');
+      if (flip) vfFilters.push('hflip');
+
+      if (speed && speed !== '1') {
+        const speedNum = parseFloat(speed);
+        if (!isNaN(speedNum) && speedNum > 0) {
+          vfFilters.push(`setpts=${(1 / speedNum).toFixed(4)}*PTS`);
+          if (!muteAudio) afFilters.push(`atempo=${speedNum}`);
+        }
       }
 
+      if (framerate && framerate !== 'original') {
+        rawArgs.push('-r', framerate);
+      }
+
+      // Audio Options
+      if (muteAudio || outputFormat === 'gif') {
+        rawArgs.push('-an');
+      } else if (afFilters.length > 0) {
+        rawArgs.push('-af', afFilters.join(','));
+      }
+
+      // Format-specific encoding
+      if (['mp4', 'mkv', 'mov', 'flv'].includes(outputFormat)) {
+        rawArgs.push(
+          '-c:v', 'libx264', 
+          '-preset', 'fast', 
+          '-crf', quality.toString(),
+          '-pix_fmt', 'yuv420p',
+          '-movflags', '+faststart'
+        );
+        if (!muteAudio && !afFilters.some(f => f.includes('atempo'))) {
+           // We might already have audio filters, but we need to specify aac codec.
+           rawArgs.push('-c:a', 'aac', '-b:a', '128k');
+        } else if (!muteAudio) {
+           rawArgs.push('-c:a', 'aac');
+        }
+
+      } else if (outputFormat === 'webm') {
+        rawArgs.push('-c:v', 'libvpx-vp9', '-crf', quality.toString(), '-b:v', '0');
+      } else if (outputFormat === 'avi') {
+        rawArgs.push('-c:v', 'mpeg4', '-vtag', 'xvid', '-qscale:v', Math.max(1, Math.floor(quality / 5)).toString());
+      }
+
+      // Compile Video Filter String
+      let vfStr = vfFilters.join(',');
       if (outputFormat === 'gif') {
-        vfFilters.push('fps=10', 'scale=320:-1:flags=lanczos');
+        let gifStr = vfStr ? `${vfStr},` : '';
+        if (!vfFilters.some(f => f.startsWith('scale='))) gifStr += 'scale=480:-1:flags=lanczos,';
+        gifStr += 'split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse';
+        rawArgs.push('-filter_complex', gifStr);
+      } else if (vfStr) {
+        rawArgs.push('-vf', vfStr);
       }
 
-      if (vfFilters.length > 0 && outputFormat !== 'mp3') {
-        args.push('-vf', vfFilters.join(','));
-      } else if (!needsVideoReencode && outputFormat !== 'mp3') {
-        args.push('-c:v', 'copy');
-      }
-
-      if (afFilters.length === 0 && !needsAudioReencode && !muteAudio && outputFormat !== 'gif' && outputFormat !== 'mp3') {
-        args.push('-c:a', 'copy');
-      }
-
-      args.push(outputName);
-
-      let exitCode = await ffmpeg.exec(args);
+      const options = { rawArgs };
       
-      // If it failed and we used audio filters (like areverse), it might be because the video has no audio track.
-      // Let's try falling back without the audio filters.
-      if (exitCode !== 0 && afFilters.length > 0) {
-        console.warn("FFmpeg failed with audio filters. Trying again without audio filters...");
-        const fallbackArgs = args.filter((a, i, arr) => {
-          if (a === '-filter:a' || arr[i - 1] === '-filter:a') return false;
-          return true;
-        });
-        exitCode = await ffmpeg.exec(fallbackArgs);
-      }
-
-      if (exitCode !== 0) {
-        throw new Error(`Conversion failed. The operation may have run out of memory or encountered an unsupported format.`);
-      }
-
-      const fileData = await ffmpeg.readFile(outputName);
-      const data = new Uint8Array(fileData as unknown as ArrayBuffer);
+      const result = await window.windowControls.runFfmpeg([inputPath, outputFormat, options] as any);
       
-      const type = outputFormat === 'gif' ? 'image/gif' : outputFormat === 'mp3' ? 'audio/mpeg' : `video/${outputFormat}`;
-      const url = URL.createObjectURL(new Blob([data.buffer], { type }));
-      
-      setOutputUrl(url);
-      notify('Conversion completed!', 'success');
-    } catch (error) {
+      if (result.success && result.outputPath) {
+        setProgress(100);
+        setOutputPath(result.outputPath);
+
+        // We use the base64 -> Blob approach to guarantee perfect playback, 
+        // bypassing all Chromium custom protocol / CORS / Range Request bugs.
+        try {
+          const fileData = await window.windowControls.readFileBase64(result.outputPath);
+          if (fileData.success && fileData.data) {
+            const byteCharacters = atob(fileData.data);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: fileData.mimeType || 'video/mp4' });
+            
+            if (outputUrl && outputUrl.startsWith('blob:')) {
+              URL.revokeObjectURL(outputUrl);
+            }
+            setOutputUrl(URL.createObjectURL(blob));
+          } else {
+             // Fallback
+             const forwardSlashPath = result.outputPath.replace(/\\/g, '/');
+             setOutputUrl(`local-resource:///${forwardSlashPath}`);
+          }
+        } catch (e) {
+          const forwardSlashPath = result.outputPath.replace(/\\/g, '/');
+          setOutputUrl(`local-resource:///${forwardSlashPath}`);
+        }
+
+        notify('Conversion completed natively!', 'success');
+        
+        // Add to recent activity if possible
+        try {
+          // Attempt to generate a thumbnail or handle recent activity...
+          addActivity(
+            `converted.${outputFormat}`,
+            'Video Tools',
+            result.outputPath,
+            videoFile
+          );
+        } catch (e) {
+          console.error(e);
+        }
+      } else {
+        throw new Error(result.error || 'Native conversion failed');
+      }
+    } catch (error: any) {
       console.error(error);
-      notify('Conversion failed', 'error');
+      notify(`Conversion failed: ${error.message}`, 'error');
     } finally {
       setIsConverting(false);
     }
@@ -239,7 +238,13 @@ export default function VideoTools() {
               id="video-upload"
               onChange={(e) => {
                 if (e.target.files && e.target.files[0]) {
-                  setVideoFile(e.target.files[0]);
+                  const file = e.target.files[0];
+                  if (inputUrl && inputUrl.startsWith('blob:')) URL.revokeObjectURL(inputUrl);
+                  setVideoFile(file);
+                  // Using URL.createObjectURL creates a native blob pointer to the File object.
+                  // This is 100% bug-free for video playback and avoids all IPC custom protocol bugs.
+                  setInputUrl(URL.createObjectURL(file));
+                  addActivity(file.name, 'Video Tools', '/video-tools', file);
                 }
               }}
             />
@@ -255,11 +260,13 @@ export default function VideoTools() {
           <div className="space-y-6">
             <div className="flex flex-col gap-4">
               <div className="w-full aspect-video bg-black rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
-                <video 
-                  src={URL.createObjectURL(videoFile)}
-                  controls 
-                  className="w-full h-full object-contain"
-                />
+                {inputUrl && (
+                  <video 
+                    src={inputUrl}
+                    controls 
+                    className="w-full h-full object-contain"
+                  />
+                )}
               </div>
               <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-white/5">
                 <div className="flex items-center gap-3">
@@ -269,7 +276,12 @@ export default function VideoTools() {
                     <p className="text-xs text-slate-500">{(videoFile.size / 1024 / 1024).toFixed(2)} MB</p>
                   </div>
                 </div>
-                <button onClick={() => { setVideoFile(null); setOutputUrl(null); }} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors">
+                <button onClick={() => { 
+                  setVideoFile(null); 
+                  if (inputUrl) URL.revokeObjectURL(inputUrl);
+                  setInputUrl(null);
+                  setOutputUrl(null); 
+                }} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors">
                   <Trash2 className="w-5 h-5" />
                 </button>
               </div>
@@ -464,24 +476,65 @@ export default function VideoTools() {
                     <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-slate-800 p-8">
                       <audio src={outputUrl} controls className="w-full" />
                     </div>
-                  ) : (
+                  ) : outputFormat === 'gif' ? (
+                    <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-slate-800 p-4">
+                      <img src={outputUrl} alt="Converted GIF" className="max-w-full max-h-full object-contain rounded-lg" />
+                    </div>
+                  ) : ['mp4', 'webm', 'mov'].includes(outputFormat) ? (
                     <video 
                       src={outputUrl} 
                       controls 
                       className="w-full h-full object-contain"
+                      onError={(e) => console.error("Video player error:", e.currentTarget.error)}
                     />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-full bg-slate-100 dark:bg-slate-800 p-8 text-center">
+                      <div className="w-12 h-12 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center mb-3">
+                        <svg className="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                      </div>
+                      <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1">Preview not supported in-app</h4>
+                      <p className="text-xs text-slate-500 max-w-sm">
+                        Chromium does not support playing {outputFormat.toUpperCase()} video containers natively. Open or save the file to play it on your machine!
+                      </p>
+                    </div>
                   )}
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <Button variant="primary" className="w-full sm:w-auto" onClick={() => {
-                    const a = document.createElement('a');
-                    a.href = outputUrl;
-                    a.download = `converted.${outputFormat}`;
-                    a.click();
-                  }}>
-                    <Download className="w-4 h-4 mr-2" />
-                    Download File
-                  </Button>
+                  {window.windowControls ? (
+                    <>
+                      <Button variant="secondary" className="w-full sm:w-auto" onClick={() => {
+                        if (outputPath) window.windowControls.showItemInFolder(outputPath);
+                      }}>
+                        <svg className="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                        Open Folder
+                      </Button>
+                      <Button variant="primary" className="w-full sm:w-auto" onClick={async () => {
+                        if (outputPath && window.windowControls && 'saveFile' in window.windowControls) {
+                          const savedPath = await window.windowControls.saveFile(outputPath, `converted.${outputFormat}`);
+                          if (savedPath) notify('File saved successfully!', 'success');
+                        } else {
+                          // Fallback for browser
+                          const a = document.createElement('a');
+                          a.href = outputUrl;
+                          a.download = `converted.${outputFormat}`;
+                          a.click();
+                        }
+                      }}>
+                        <Download className="w-4 h-4 mr-2" />
+                        Save As...
+                      </Button>
+                    </>
+                  ) : (
+                    <Button variant="primary" className="w-full sm:w-auto" onClick={() => {
+                      const a = document.createElement('a');
+                      a.href = outputUrl;
+                      a.download = `converted.${outputFormat}`;
+                      a.click();
+                    }}>
+                      <Download className="w-4 h-4 mr-2" />
+                      Download File
+                    </Button>
+                  )}
                 </div>
               </div>
             )}

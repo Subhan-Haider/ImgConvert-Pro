@@ -10,7 +10,17 @@ interface ProgressMap { [key: string]: number }
 export function useImageConverter() {
   const [images, setImages] = useState<ImageFile[]>([]);
   const [converted, setConverted] = useState<ConvertedImage[]>([]);
-  const [settings, setSettings] = useState<ConversionSettings>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<ConversionSettings>(() => {
+    try {
+      const stored = localStorage.getItem('imgcon_defaults');
+      if (stored) {
+        return { ...DEFAULT_SETTINGS, ...JSON.parse(stored) };
+      }
+    } catch (e) {
+      // ignore
+    }
+    return DEFAULT_SETTINGS;
+  });
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState<ProgressMap>({});
   const abortRef = useRef(false);
@@ -37,7 +47,8 @@ export function useImageConverter() {
           setImages(prev => [...prev, img]);
           loaded++;
         } catch (e: any) {
-          onNotify?.(`Could not load ${file.name}`, 'error');
+          console.error(`Error loading image:`, e);
+          onNotify?.(`Could not load ${file.name}: ${e.message}`, 'error');
         }
       } else {
         onNotify?.(`Skipped unsupported: ${file.name}`, 'error');

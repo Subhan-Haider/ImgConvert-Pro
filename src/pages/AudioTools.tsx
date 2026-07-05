@@ -4,12 +4,11 @@ import {
   Wand2, Volume2, VolumeX, Music, ChevronDown, ChevronUp,
   Waves, Zap,
 } from 'lucide-react';
-import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { Card } from '../components/Card';
 import { useToast } from '../hooks/useToast';
 import { ToastContainer } from '../components/Toast';
 import { Toggle } from '../components/Toggle';
+import { useRecentActivity } from '../hooks/useRecentActivity';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type NoiseProfile = 'voice' | 'music' | 'custom';
@@ -112,15 +111,12 @@ function AudioPlayer({
   labelColor,
   dotColor,
   waveColor,
-  audioRef,
   analyser,
   isPlaying,
   currentTime,
   duration,
   onTogglePlay,
   onSeek,
-  onTimeUpdate,
-  onEnded,
   badge,
   extra,
 }: {
@@ -128,15 +124,12 @@ function AudioPlayer({
   labelColor: string;
   dotColor: string;
   waveColor: string;
-  audioRef: React.RefObject<HTMLAudioElement | null>;
   analyser: AnalyserNode | null;
   isPlaying: boolean;
   currentTime: number;
   duration: number;
   onTogglePlay: () => void;
   onSeek: (t: number) => void;
-  onTimeUpdate: (t: number) => void;
-  onEnded: () => void;
   badge?: React.ReactNode;
   extra?: React.ReactNode;
 }) {
@@ -149,7 +142,7 @@ function AudioPlayer({
       </div>
 
       {/* Waveform */}
-      <div className="h-16 bg-slate-800/50 rounded-xl overflow-hidden">
+      <div className="h-16 bg-slate-200/70 dark:bg-slate-800/50 rounded-xl overflow-hidden shadow-inner dark:shadow-none">
         <WaveformVisualizer analyser={analyser} isPlaying={isPlaying} color={waveColor} />
       </div>
 
@@ -185,19 +178,6 @@ function AudioPlayer({
 
       {extra}
 
-      {/* Hidden audio element - managed by parent via ref */}
-      <audio
-        ref={audioRef as React.RefObject<HTMLAudioElement>}
-        onTimeUpdate={() => {
-          if (audioRef.current) onTimeUpdate(audioRef.current.currentTime);
-        }}
-        onEnded={onEnded}
-        onLoadedMetadata={() => {
-          /* handled in parent */
-        }}
-        preload="metadata"
-        style={{ display: 'none' }}
-      />
     </div>
   );
 }
@@ -206,6 +186,7 @@ function AudioPlayer({
 export default function AudioTools() {
   const { toasts, addToast, removeToast } = useToast();
   const notify = (msg: string, type?: 'success' | 'error' | 'info') => addToast(msg, type);
+  const { addActivity } = useRecentActivity();
 
   // File / output state
   const [audioFile, setAudioFile] = useState<File | null>(null);
@@ -216,10 +197,7 @@ export default function AudioTools() {
   const [progress, setProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
-
-  // FFmpeg
-  const ffmpegRef = useRef(new FFmpeg());
-  const [ffmpegLoaded, setFfmpegLoaded] = useState(false);
+  const [outputPath, setOutputPath] = useState<string | null>(null);
 
   // Playback state
   const [isPlayingInput, setIsPlayingInput] = useState(false);
@@ -336,6 +314,7 @@ export default function AudioTools() {
     setOutputDur(0);
 
     if (inputUrl) URL.revokeObjectURL(inputUrl);
+    addActivity(file.name, 'Audio Tools', '/audio-tools', file);
     const url = URL.createObjectURL(file);
     setAudioFile(file);
     setInputUrl(url);
@@ -373,24 +352,17 @@ export default function AudioTools() {
     }
   };
 
-  // ── FFmpeg loader ─────────────────────────────────────────────────────────
-  const loadFfmpeg = async () => {
-    setProcState('loading-ffmpeg');
-    const baseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
-    const ffmpeg = ffmpegRef.current;
-    ffmpeg.on('progress', ({ progress }) => setProgress(Math.round(progress * 100)));
-    try {
-      await ffmpeg.load({
-        coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-        wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+  useEffect(() => {
+    if (window.windowControls?.onOpenConverterProgress) {
+      const cleanup = window.windowControls.onOpenConverterProgress((data: string) => {
+        const match = data.match(/time=(\d{2}:\d{2}:\d{2}\.\d{2})/);
+        if (match) {
+           setProgress(p => Math.min(p + 1, 99)); // Faux progress for now
+        }
       });
-      setFfmpegLoaded(true);
-    } catch {
-      notify('Failed to load audio engine. Check your internet connection.', 'error');
-      setProcState('error');
-      throw new Error('FFmpeg load failed');
+      return cleanup;
     }
-  };
+  }, []);
 
   // ── Build filter chain ────────────────────────────────────────────────────
   const buildFilterChain = () => {
@@ -412,56 +384,94 @@ export default function AudioTools() {
   // ── Main processing ───────────────────────────────────────────────────────
   const handleProcess = async () => {
     if (!audioFile) return;
-    try {
-      if (!ffmpegLoaded) await loadFfmpeg();
-    } catch { return; }
-
-    const ffmpeg = ffmpegRef.current;
-    if (!ffmpeg.loaded) return;
+    
+    if (!window.windowControls?.runOpenConverter) {
+      notify('Native conversion tool is not available in this environment.', 'error');
+      return;
+    }
 
     setProcState('processing');
     setProgress(0);
     setOutputUrl(null);
+    setOutputPath(null);
     setIsPlayingOutput(false);
     outputSrcRef.current = null;
     setOutputAnalyser(null);
 
-    const ext = audioFile.name.split('.').pop()?.toLowerCase() || 'mp3';
-    const inputName = `input.${ext}`;
-    const outputName = `output.${outputFormat}`;
-
     try {
-      await ffmpeg.writeFile(inputName, await fetchFile(audioFile));
+      const inputPath = window.windowControls?.getPathForFile 
+        ? window.windowControls.getPathForFile(audioFile)
+        : (audioFile as any).path;
 
-      const filterChain = buildFilterChain();
-      const args = ['-i', inputName, '-af', filterChain];
-
-      if (outputFormat === 'mp3') {
-        args.push('-codec:a', 'libmp3lame', '-q:a', '2');
-      } else if (outputFormat === 'ogg') {
-        args.push('-codec:a', 'libvorbis', '-q:a', '6');
-      } else if (outputFormat === 'flac') {
-        args.push('-codec:a', 'flac', '-compression_level', '8');
-      } else {
-        args.push('-codec:a', 'pcm_s16le');
+      if (!inputPath) {
+        throw new Error("Could not determine file path. Please ensure you are running the desktop app.");
       }
-      args.push(outputName);
+      
+      const filterChain = buildFilterChain();
+      
+      let rawArgs: string[] = [];
+      if (outputFormat === 'mp3') {
+        rawArgs.push('-codec:a', 'libmp3lame', '-q:a', '2');
+      } else if (outputFormat === 'ogg') {
+        rawArgs.push('-codec:a', 'libvorbis', '-q:a', '6');
+      } else if (outputFormat === 'flac') {
+        rawArgs.push('-codec:a', 'flac', '-compression_level', '8');
+      } else {
+        rawArgs.push('-codec:a', 'pcm_s16le');
+      }
 
-      const code = await ffmpeg.exec(args);
-      if (code !== 0) throw new Error(`FFmpeg exit code ${code}`);
+      const options = {
+        audioFilters: filterChain,
+        rawArgs
+      };
+      
+      const result = await window.windowControls.runFfmpeg([inputPath, outputFormat, options] as any);
+      
+      if (result.success && result.outputPath) {
+        setProgress(100);
+        setOutputPath(result.outputPath);
 
-      const fileData = await ffmpeg.readFile(outputName);
-      const data = new Uint8Array(fileData as unknown as ArrayBuffer);
-      const mimeMap = { mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', flac: 'audio/flac' };
-      const url = URL.createObjectURL(new Blob([data.buffer], { type: mimeMap[outputFormat] }));
-
-      setOutputUrl(url);
-      setProcState('done');
-      notify('Noise removal complete! 🎙️', 'success');
-    } catch (err) {
+        // Read the output file as base64 and create a Blob URL — avoids all
+        // Electron custom-protocol / CORS / Windows path-encoding issues.
+        try {
+          const fileResult = await window.windowControls.readFileBase64(result.outputPath);
+          if (fileResult.success && fileResult.data) {
+            const byteChars = atob(fileResult.data);
+            const byteNums = new Array(byteChars.length);
+            for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+            const byteArray = new Uint8Array(byteNums);
+            const blob = new Blob([byteArray], { type: fileResult.mimeType || 'audio/mpeg' });
+            const blobUrl = URL.createObjectURL(blob);
+            setOutputUrl(blobUrl);
+          } else {
+            throw new Error(fileResult.error || 'Could not read output file');
+          }
+        } catch (readErr: any) {
+          throw new Error('File read failed: ' + readErr.message);
+        }
+        
+        // Add to recent activity if possible
+        try {
+          addActivity(
+            `denoised_audio.${outputFormat}`,
+            'Audio Tools',
+            '/audio-tools',
+            audioFile,
+            result.outputPath
+          );
+        } catch (e) {
+          console.error(e);
+        }
+        
+        setProcState('done');
+        notify('Noise removal complete! 🎙️', 'success');
+      } else {
+        throw new Error(result.error || 'Native conversion failed');
+      }
+    } catch (err: any) {
       console.error(err);
       setProcState('error');
-      notify('Processing failed. The file may be unsupported or too large.', 'error');
+      notify(`Processing failed: ${err.message}`, 'error');
     }
   };
 
@@ -486,15 +496,7 @@ export default function AudioTools() {
     setOutputDur(0);
   };
 
-  const handleDownload = () => {
-    if (!outputUrl) return;
-    const a = document.createElement('a');
-    a.href = outputUrl;
-    a.download = `denoised_audio.${outputFormat}`;
-    a.click();
-  };
-
-  const isProcessing = procState === 'processing' || procState === 'loading-ffmpeg';
+  const isProcessing = procState === 'processing';
 
   // ─────────────────────────────────────────────────────────────────────────
   return (
@@ -506,6 +508,25 @@ export default function AudioTools() {
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl" />
       </div>
+      {/* Always-mounted hidden audio elements — refs must be available before outputUrl renders the player */}
+      <audio
+        ref={inputAudioRef as React.RefObject<HTMLAudioElement>}
+        crossOrigin="anonymous"
+        preload="metadata"
+        style={{ display: 'none' }}
+        onTimeUpdate={() => { if (inputAudioRef.current) setInputTime(inputAudioRef.current.currentTime); }}
+        onEnded={() => setIsPlayingInput(false)}
+        onLoadedMetadata={() => { if (inputAudioRef.current) setInputDur(inputAudioRef.current.duration); }}
+      />
+      <audio
+        ref={outputAudioRef as React.RefObject<HTMLAudioElement>}
+        crossOrigin="anonymous"
+        preload="metadata"
+        style={{ display: 'none' }}
+        onTimeUpdate={() => { if (outputAudioRef.current) setOutputTime(outputAudioRef.current.currentTime); }}
+        onEnded={() => setIsPlayingOutput(false)}
+        onLoadedMetadata={() => { if (outputAudioRef.current) setOutputDur(outputAudioRef.current.duration); }}
+      />
 
       <div className="relative container mx-auto px-4 py-10 max-w-4xl">
 
@@ -530,8 +551,8 @@ export default function AudioTools() {
             { icon: <Zap className="w-3.5 h-3.5" />, label: '3. Process & Denoise' },
             { icon: <Download className="w-3.5 h-3.5" />, label: '4. Download Clean Audio' },
           ].map((s, i) => (
-            <div key={i} className="flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-slate-300 font-medium">
-              <span className="text-violet-400">{s.icon}</span>{s.label}
+            <div key={i} className="flex items-center gap-2 px-3 py-1.5 bg-slate-200/60 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-full text-xs text-slate-700 dark:text-slate-300 font-medium shadow-sm dark:shadow-none">
+              <span className="text-violet-600 dark:text-violet-400">{s.icon}</span>{s.label}
             </div>
           ))}
         </div>
@@ -573,15 +594,12 @@ export default function AudioTools() {
                 labelColor="text-blue-400"
                 dotColor="bg-blue-400 animate-pulse"
                 waveColor="#60a5fa"
-                audioRef={inputAudioRef}
                 analyser={inputAnalyser}
                 isPlaying={isPlayingInput}
                 currentTime={inputTime}
                 duration={inputDur}
                 onTogglePlay={toggleInputPlay}
                 onSeek={(t) => { if (inputAudioRef.current) { inputAudioRef.current.currentTime = t; setInputTime(t); } }}
-                onTimeUpdate={setInputTime}
-                onEnded={() => setIsPlayingInput(false)}
                 extra={
                   <div className="flex items-center justify-between mt-1">
                     <p className="text-sm text-slate-400 truncate font-medium max-w-[75%]">{audioFile.name}</p>
@@ -714,12 +732,10 @@ export default function AudioTools() {
                 <button id="btn-process" onClick={handleProcess} disabled={isProcessing}
                   className={`h-12 px-8 rounded-xl font-bold text-sm flex items-center gap-2.5 transition-all duration-200 shadow-lg shrink-0
                     ${isProcessing
-                      ? 'bg-slate-700 text-slate-500 cursor-not-allowed'
+                      ? 'bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400 cursor-wait border border-violet-200 dark:border-violet-700/50'
                       : 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:shadow-violet-500/30 hover:scale-[1.02] active:scale-[0.98]'}`}
                 >
-                  {procState === 'loading-ffmpeg' ? (
-                    <><RefreshCw className="w-4 h-4 animate-spin" /> Loading Engine…</>
-                  ) : procState === 'processing' ? (
+                  {isProcessing ? (
                     <><RefreshCw className="w-4 h-4 animate-spin" /> Processing {progress}%</>
                   ) : (
                     <><Wand2 className="w-4 h-4" /> Remove Noise</>
@@ -748,15 +764,12 @@ export default function AudioTools() {
                   labelColor="text-emerald-400"
                   dotColor="bg-emerald-400"
                   waveColor="#34d399"
-                  audioRef={outputAudioRef}
                   analyser={outputAnalyser}
                   isPlaying={isPlayingOutput}
                   currentTime={outputTime}
                   duration={outputDur}
                   onTogglePlay={toggleOutputPlay}
                   onSeek={(t) => { if (outputAudioRef.current) { outputAudioRef.current.currentTime = t; setOutputTime(t); } }}
-                  onTimeUpdate={setOutputTime}
-                  onEnded={() => setIsPlayingOutput(false)}
                   badge={
                     <span className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-xs text-emerald-400 font-bold">
                       ✓ Noise Removed
@@ -764,12 +777,47 @@ export default function AudioTools() {
                   }
                   extra={
                     <div className="flex flex-col sm:flex-row gap-3 mt-4">
-                      <button id="btn-download" onClick={handleDownload}
-                        className="flex-1 flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all active:scale-[0.98]"
-                      >
-                        <Download className="w-4 h-4" />
-                        Download Clean Audio (.{outputFormat})
-                      </button>
+                      {window.windowControls ? (
+                        <>
+                          <button onClick={() => {
+                            if (outputPath) window.windowControls.showItemInFolder(outputPath);
+                          }}
+                            className="flex-1 flex items-center justify-center gap-2 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold text-sm transition-all active:scale-[0.98]"
+                          >
+                            <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                            Open Folder
+                          </button>
+                          <button onClick={async () => {
+                            if (outputPath && window.windowControls && 'saveFile' in window.windowControls) {
+                              const savedPath = await window.windowControls.saveFile(outputPath, `denoised_audio.${outputFormat}`);
+                              if (savedPath) notify('File saved successfully!', 'success');
+                            } else {
+                              const a = document.createElement('a');
+                              a.href = outputUrl;
+                              a.download = `denoised_audio.${outputFormat}`;
+                              a.click();
+                            }
+                          }}
+                            className="flex-1 flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all active:scale-[0.98]"
+                          >
+                            <Download className="w-4 h-4" />
+                            Save As...
+                          </button>
+                        </>
+                      ) : (
+                        <button onClick={() => {
+                          const a = document.createElement('a');
+                          a.href = outputUrl;
+                          a.download = `denoised_audio.${outputFormat}`;
+                          a.click();
+                        }}
+                          className="flex-1 flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all active:scale-[0.98]"
+                        >
+                          <Download className="w-4 h-4" />
+                          Download
+                        </button>
+                      )}
+                      
                       <button onClick={handleProcess}
                         className="flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-semibold text-sm transition-all"
                       >
