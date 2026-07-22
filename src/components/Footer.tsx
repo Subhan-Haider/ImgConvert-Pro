@@ -7,15 +7,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Brand & Address */}
-          <div className="flex flex-col items-center md:items-start gap-3">
+          <div className="flex flex-col items-center md:items-start gap-3 shrink-0">
             <div className="flex items-center gap-2 font-display font-bold text-lg">
               <img src="/favicon.svg" alt="ImgConvert Pro Logo" className="w-7 h-7 drop-shadow-sm" />
               <span className="gradient-text">ImgConvert Pro</span>
             </div>
             <address className="not-italic text-xs text-slate-500 dark:text-slate-400 text-center md:text-left">
               111 Molland Lane<br />
-              Saskatoon, SK S7M 3Z2, CA<br />
-              <a href="tel:+13019660366" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">301-966-0366</a>
+              Saskatoon, SK S7M 3Z2, CA
             </address>
             <a href="https://apps.microsoft.com/detail/9N258RP6WM0Z?hl=en-us&gl=CA&ocid=pdpshare" target="_blank" rel="noopener noreferrer" className="hover:scale-105 transition-transform duration-300 inline-block mt-1">
               <div className="flex items-center gap-3 bg-[#111111] hover:bg-[#1c1c1c] border border-white/10 transition-colors px-4 py-2.5 rounded-xl">
@@ -33,14 +32,14 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-500">
+          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-slate-500 flex-1 px-4">
             {[['/', 'Home'], ['/converter', 'Converter'], ['/pdf-tools', 'PDF Tools'], ['/features', 'Features'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']].map(([to, label]) => (
               <Link key={to} to={to} className="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">{label}</Link>
             ))}
           </div>
 
           {/* Credits */}
-          <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-500">
+          <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-500 shrink-0 whitespace-nowrap">
             <span>Built with</span>
             <Heart size={13} className="text-red-400 fill-red-400" />
             <span>by</span>

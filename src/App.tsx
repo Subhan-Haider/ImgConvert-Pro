@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { MainLayout } from './layouts/MainLayout';
 import { DesktopLayout } from './layouts/DesktopLayout';
 import ScrollToTop from './components/ScrollToTop';
@@ -19,7 +19,6 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Blog = lazy(() => import('./pages/Blog'));
-const Settings = lazy(() => import('./pages/Settings'));
 
 // Loading fallback component
 const PageLoader = () => (

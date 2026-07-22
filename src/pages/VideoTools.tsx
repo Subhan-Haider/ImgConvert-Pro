@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Video, ArrowRight, Download, Trash2, Settings2, RefreshCw } from 'lucide-react';
+import { Video, ArrowRight, Download, Trash2, Settings2, RefreshCw, Type } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { useToast } from '../hooks/useToast';
@@ -11,8 +11,10 @@ export default function VideoTools() {
   const { toasts, addToast, removeToast } = useToast();
   const notify = (msg: string, type?: 'success' | 'error' | 'info') => addToast(msg, type);
   const { addActivity } = useRecentActivity();
+  const [isLoading] = useState(false);
 
-  const [isLoading, setIsLoading] = useState(false);
+
+
   const [progress, setProgress] = useState(0);
 
   const [videoFile, setVideoFile] = useState<File | null>(null);

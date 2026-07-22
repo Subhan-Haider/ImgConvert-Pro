@@ -1,7 +1,6 @@
 import { NavLink, Link } from 'react-router-dom';
-import { LayoutDashboard, Layers, FileText, Video, Mic, Download } from 'lucide-react';
-import { ThemeToggle } from './ThemeToggle';
-import { useTheme } from '../hooks/useTheme';
+import { LayoutDashboard, Layers, FileText, Video, Mic } from 'lucide-react';
+
 import { clsx } from 'clsx';
 
 const DESKTOP_LINKS = [
@@ -13,7 +12,7 @@ const DESKTOP_LINKS = [
 ];
 
 export function Sidebar() {
-  const { isDark, toggle } = useTheme();
+
 
   return (
     <aside className="w-64 h-full bg-slate-50 dark:bg-slate-900 flex flex-col pt-4 transition-colors duration-300">

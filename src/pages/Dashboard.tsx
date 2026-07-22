@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Layers, FileText, Video, Mic, Clock, ArrowRight, Activity, X, Download } from 'lucide-react';
+import { Layers, FileText, Video, Mic, Clock, ArrowRight, Activity } from 'lucide-react';
 import { useRecentActivity } from '../hooks/useRecentActivity';
 import { Card } from '../components/Card';
-import { Button } from '../components/Button';
+
 
 const TOOLS = [
   { id: 'converter', label: 'Image Converter', path: '/converter', icon: Layers, color: 'from-blue-500 to-indigo-600', text: 'text-blue-500' },

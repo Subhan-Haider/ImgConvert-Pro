@@ -55,10 +55,7 @@ export default function Home() {
         
         {/* Hero Section */}
         <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-600 dark:text-primary-400 text-xs sm:text-sm font-semibold mb-8 animate-pulse-slow">
-            <Sparkles size={16} />
-            <span>100% Local Processing. Zero Server Uploads.</span>
-          </div>
+
           
           <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight">
             The Ultimate <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-violet-500 dark:from-primary-400 dark:to-violet-400">Document Suite</span>
