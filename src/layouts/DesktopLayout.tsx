@@ -10,6 +10,7 @@ import Converter from '../pages/Converter';
 import PdfTools from '../pages/PdfTools';
 import VideoTools from '../pages/VideoTools';
 import AudioTools from '../pages/AudioTools';
+import Downloader from '../pages/Downloader';
 import Settings from '../pages/Settings';
 
 export function DesktopLayout() {
@@ -45,6 +46,9 @@ export function DesktopLayout() {
         </div>
         <div style={{ display: p === '/audio-tools' ? 'block' : 'none', height: '100%' }}>
           <AudioTools />
+        </div>
+        <div style={{ display: p === '/downloader' ? 'block' : 'none', height: '100%' }}>
+          <Downloader />
         </div>
         <div style={{ display: p === '/settings' ? 'block' : 'none', height: '100%' }}>
           <Settings />

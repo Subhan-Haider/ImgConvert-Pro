@@ -198,6 +198,8 @@ export default function AudioTools() {
   const [isDragging, setIsDragging] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [outputPath, setOutputPath] = useState<string | null>(null);
+  const [startTime, setStartTime] = useState('');
+  const [endTime, setEndTime] = useState('');
 
   // Playback state
   const [isPlayingInput, setIsPlayingInput] = useState(false);
@@ -410,6 +412,11 @@ export default function AudioTools() {
       const filterChain = buildFilterChain();
       
       let rawArgs: string[] = [];
+
+      // Time clipping
+      if (startTime) rawArgs.push('-ss', startTime);
+      if (endTime) rawArgs.push('-to', endTime);
+
       if (outputFormat === 'mp3') {
         rawArgs.push('-codec:a', 'libmp3lame', '-q:a', '2');
       } else if (outputFormat === 'ogg') {
@@ -710,8 +717,32 @@ export default function AudioTools() {
                     </div>
                     <Toggle id="compression" checked={compressionEnabled} onChange={setCompressionEnabled} />
                   </div>
+
+                {/* Time Clipping */}
+                <div className="pt-4 border-t border-slate-200 dark:border-white/5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Start Time (sec or HH:MM:SS)</label>
+                    <input
+                      type="text"
+                      value={startTime}
+                      onChange={(e) => setStartTime(e.target.value)}
+                      placeholder="e.g. 00:00:10"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm text-slate-700 dark:text-slate-300 outline-none focus:border-violet-500 mt-1"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">End Time (sec or HH:MM:SS)</label>
+                    <input
+                      type="text"
+                      value={endTime}
+                      onChange={(e) => setEndTime(e.target.value)}
+                      placeholder="e.g. 00:01:30"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm text-slate-700 dark:text-slate-300 outline-none focus:border-violet-500 mt-1"
+                    />
+                  </div>
                 </div>
-              )}
+              </div>
+            )}
             </Card>
 
             {/* ── Format & Process ── */}

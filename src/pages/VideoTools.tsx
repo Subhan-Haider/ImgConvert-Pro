@@ -27,6 +27,8 @@ export default function VideoTools() {
   const [muteAudio, setMuteAudio] = useState(false);
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
+  const [watermarkText, setWatermarkText] = useState('');
+  const [watermarkColor, setWatermarkColor] = useState('#ffffff');
   const [resolution, setResolution] = useState('original');
   const [framerate, setFramerate] = useState('original');
   const [speed, setSpeed] = useState('1');
@@ -93,6 +95,13 @@ export default function VideoTools() {
           vfFilters.push(`setpts=${(1 / speedNum).toFixed(4)}*PTS`);
           if (!muteAudio) afFilters.push(`atempo=${speedNum}`);
         }
+      }
+
+      if (watermarkText) {
+        // We use a basic font that exists on windows, or just rely on the default font if it's not found.
+        // It's safer to just provide the text, x, y, and fontsize. FFmpeg usually falls back gracefully.
+        const escapedText = watermarkText.replace(/'/g, "\\'").replace(/:/g, '\\:');
+        vfFilters.push(`drawtext=text='${escapedText}':fontcolor=${watermarkColor}:fontsize=(h/15):x=(w-text_w)/2:y=(h-text_h)-20:shadowcolor=black:shadowx=2:shadowy=2`);
       }
 
       if (framerate && framerate !== 'original') {
@@ -455,6 +464,37 @@ export default function VideoTools() {
                     <p className="text-xs text-slate-500">Flip the video horizontally</p>
                   </div>
                   <Toggle id="flip" checked={flip} onChange={setFlip} />
+                </div>
+
+                {/* Watermark Section */}
+                <div className="pt-4 border-t border-slate-200 dark:border-white/5 space-y-4 col-span-1 md:col-span-2">
+                  <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <Type className="w-4 h-4 text-blue-500" /> Custom Watermark
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Watermark Text</label>
+                      <input
+                        type="text"
+                        value={watermarkText}
+                        onChange={(e) => setWatermarkText(e.target.value)}
+                        placeholder="e.g. @MyChannel"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm text-slate-700 dark:text-slate-300 outline-none focus:border-blue-500 mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Text Color</label>
+                      <div className="flex items-center gap-2 mt-1">
+                        <input
+                          type="color"
+                          value={watermarkColor}
+                          onChange={(e) => setWatermarkColor(e.target.value)}
+                          className="w-10 h-10 p-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl cursor-pointer"
+                        />
+                        <span className="text-sm text-slate-500 font-mono">{watermarkColor}</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}

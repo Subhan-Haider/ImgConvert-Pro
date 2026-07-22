@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Layers, FileText, Video, Mic, Clock, ArrowRight, Activity, X } from 'lucide-react';
+import { Layers, FileText, Video, Mic, Clock, ArrowRight, Activity, X, Download } from 'lucide-react';
 import { useRecentActivity } from '../hooks/useRecentActivity';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
@@ -33,7 +33,7 @@ export default function Dashboard() {
         <h2 className="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
           <Activity className="w-5 h-5 text-slate-400" /> Quick Actions
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {TOOLS.map((tool) => {
             const Icon = tool.icon;
             return (

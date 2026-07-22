@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { LayoutDashboard, Layers, FileText, Video, Mic } from 'lucide-react';
+import { LayoutDashboard, Layers, FileText, Video, Mic, Download } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { useTheme } from '../hooks/useTheme';
 import { clsx } from 'clsx';
