@@ -246,10 +246,7 @@ export default function Home() {
         <div className="mb-28 bg-white/40 dark:bg-slate-900/30 border border-slate-200 dark:border-white/5 rounded-3xl p-8 sm:p-12 relative overflow-hidden backdrop-blur px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold mb-6">
-                <Sparkles size={12} />
-                <span>Zero-Loss Enhancements</span>
-              </div>
+
               <h3 className="font-display text-3xl font-bold text-slate-900 dark:text-white mb-6">
                 See Scan Enhancements in Action
               </h3>
