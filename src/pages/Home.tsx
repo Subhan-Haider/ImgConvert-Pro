@@ -62,7 +62,7 @@ export default function Home() {
           </h1>
           
           <p className="text-base sm:text-xl text-slate-600 dark:text-slate-400 mb-10 sm:mb-12 max-w-2xl mx-auto leading-relaxed px-4">
-            Professional-grade image conversion, PDF annotation, video processing, and AI audio noise removal—all running completely private and lightning-fast directly in your browser.
+            Professional-grade image conversion, PDF annotation, video processing, and AI audio noise removal-all running completely private and lightning-fast directly in your browser.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-4">
@@ -465,7 +465,7 @@ export default function Home() {
               },
               {
                 id: 'video-converter-browser',
-                title: 'How to Convert Any Video Format Directly in Your Browser — No Software Needed',
+                title: 'How to Convert Any Video Format Directly in Your Browser - No Software Needed',
                 category: 'Video',
                 date: 'Jun 20, 2026',
                 readTime: '6 min read',

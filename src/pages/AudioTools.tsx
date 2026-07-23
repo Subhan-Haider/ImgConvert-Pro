@@ -213,7 +213,7 @@ export default function AudioTools() {
   const inputAudioRef = useRef<HTMLAudioElement | null>(null);
   const outputAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Web Audio API — use STATE so waveform re-renders when analyser is set
+  // Web Audio API - use STATE so waveform re-renders when analyser is set
   const [inputAnalyser, setInputAnalyser] = useState<AnalyserNode | null>(null);
   const [outputAnalyser, setOutputAnalyser] = useState<AnalyserNode | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -438,7 +438,7 @@ export default function AudioTools() {
         setProgress(100);
         setOutputPath(result.outputPath);
 
-        // Read the output file as base64 and create a Blob URL — avoids all
+        // Read the output file as base64 and create a Blob URL - avoids all
         // Electron custom-protocol / CORS / Windows path-encoding issues.
         try {
           const fileResult = await window.windowControls.readFileBase64(result.outputPath);
@@ -515,7 +515,7 @@ export default function AudioTools() {
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl" />
       </div>
-      {/* Always-mounted hidden audio elements — refs must be available before outputUrl renders the player */}
+      {/* Always-mounted hidden audio elements - refs must be available before outputUrl renders the player */}
       <audio
         ref={inputAudioRef as React.RefObject<HTMLAudioElement>}
         crossOrigin="anonymous"
@@ -545,7 +545,7 @@ export default function AudioTools() {
           <div>
             <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white leading-tight">Audio Noise Removal</h1>
             <p className="text-slate-400 mt-1 text-sm">
-              Remove background noise, hiss &amp; hum from any audio — 100% in-browser, private.
+              Remove background noise, hiss &amp; hum from any audio - 100% in-browser, private.
             </p>
           </div>
         </div>
@@ -754,10 +754,10 @@ export default function AudioTools() {
                     onChange={(e) => setOutputFormat(e.target.value as typeof outputFormat)}
                     className="w-full h-12 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-slate-700 dark:text-slate-300 outline-none focus:border-violet-500 transition-colors"
                   >
-                    <option value="mp3">MP3 — Compressed (most compatible)</option>
-                    <option value="wav">WAV — Lossless (studio quality)</option>
-                    <option value="ogg">OGG Vorbis — Open source compressed</option>
-                    <option value="flac">FLAC — Lossless compressed</option>
+                    <option value="mp3">MP3 - Compressed (most compatible)</option>
+                    <option value="wav">WAV - Lossless (studio quality)</option>
+                    <option value="ogg">OGG Vorbis - Open source compressed</option>
+                    <option value="flac">FLAC - Lossless compressed</option>
                   </select>
                 </div>
                 <button id="btn-process" onClick={handleProcess} disabled={isProcessing}

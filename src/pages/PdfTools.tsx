@@ -402,7 +402,7 @@ export default function PdfTools() {
 
 
 
-  // === TRANSFORM (Rotate + Crop) — unified tool ===
+  // === TRANSFORM (Rotate + Crop) - unified tool ===
   const [transformFile, setTransformFile] = useState<File | null>(null);
   const [transformResultUrl, setTransformResultUrl] = useState<string | null>(null);
   const [transformPreviewUrl, setTransformPreviewUrl] = useState<string | null>(null);
@@ -1762,11 +1762,11 @@ export default function PdfTools() {
             Client-Side <span className="gradient-text">PDF Tools</span>
           </h1>
           <p className="mt-2 text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            Edit, combine, and organize PDF documents or convert pages in high fidelity. 100% secure—your documents never leave your browser.
+            Edit, combine, and organize PDF documents or convert pages in high fidelity. 100% secure-your documents never leave your browser.
           </p>
         </div>
 
-        {/* PDF Tool Navigation — Flowing Pills */}
+        {/* PDF Tool Navigation - Flowing Pills */}
         <div className="mb-8">
           <div className="flex flex-wrap items-center justify-center gap-2 p-2.5 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm">
             {(() => {
@@ -2818,7 +2818,7 @@ export default function PdfTools() {
                     <div className="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-4">
                       <div>
                         <h3 className="font-semibold text-slate-900 dark:text-white">Split PDF Engine</h3>
-                        <p className="text-xs text-slate-500 mt-1">{splitFile.name} — {splitTotalPages} pages total</p>
+                        <p className="text-xs text-slate-500 mt-1">{splitFile.name} - {splitTotalPages} pages total</p>
                       </div>
                       <Button variant="ghost" size="sm" onClick={() => { setSplitFile(null); setSplitResults([]); }} className="text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10">
                         <Trash2 size={16} className="mr-1.5" /> Close
@@ -4207,9 +4207,9 @@ export default function PdfTools() {
                 <div className="space-y-3 text-[11px] text-slate-500 leading-relaxed">
                   <p>Flattening merges interactive layers into static page content.</p>
                   <div className="space-y-1.5 bg-slate-50 dark:bg-surface-800/50 p-3 rounded-xl border border-black/5 dark:border-white/5">
-                    <p><b className="text-slate-700 dark:text-slate-300">✓ Form Fields</b> — Text inputs, checkboxes, radio buttons and dropdowns become uneditable text</p>
-                    <p><b className="text-slate-700 dark:text-slate-300">✓ Annotations</b> — Comments and highlights are removed from the annotation layer</p>
-                    <p><b className="text-orange-500">⚠ Irreversible</b> — Once flattened, fields cannot be re-activated. Save the original first.</p>
+                    <p><b className="text-slate-700 dark:text-slate-300">✓ Form Fields</b> - Text inputs, checkboxes, radio buttons and dropdowns become uneditable text</p>
+                    <p><b className="text-slate-700 dark:text-slate-300">✓ Annotations</b> - Comments and highlights are removed from the annotation layer</p>
+                    <p><b className="text-orange-500">⚠ Irreversible</b> - Once flattened, fields cannot be re-activated. Save the original first.</p>
                   </div>
                 </div>
               </Card>

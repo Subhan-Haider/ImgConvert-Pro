@@ -57,7 +57,7 @@ export default function About() {
               <h2 className="font-display font-black text-3xl sm:text-4xl mb-6 text-slate-900 dark:text-white">Why We Built This</h2>
               <div className="space-y-6 text-slate-650 dark:text-slate-350 text-base sm:text-lg leading-relaxed">
                 <p>
-                  Most document converters require uploading your private files—financial charts, scanned credentials, contracts—to foreign remote servers. This introduces network wait times, consumes expensive bandwidth, and exposes sensitive credentials to third-party disk cache compromises.
+                  Most document converters require uploading your private files-financial charts, scanned credentials, contracts-to foreign remote servers. This introduces network wait times, consumes expensive bandwidth, and exposes sensitive credentials to third-party disk cache compromises.
                 </p>
                 <p>
                   We designed a better architecture. <strong className="text-slate-900 dark:text-white font-extrabold">ImgConvert Pro</strong> processes everything inside browser-virtualized sandbox memory. Leveraging state-of-the-art C++ libraries compiled to client-side <strong className="text-primary-500 dark:text-primary-400 font-extrabold">WebAssembly</strong> and accelerated GPU HTML5 Canvas rendering pipelines, your pixels are computed entirely on your device's core CPU cores.

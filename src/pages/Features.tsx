@@ -175,7 +175,7 @@ const ALL_FEATURES: FeatureItem[] = [
   {
     icon: FileDown, category: 'video', color: 'emerald',
     title: 'CRF Quality Compressor',
-    desc: 'Fine-tune compression quality with the CRF slider — balance between file size and visual fidelity.',
+    desc: 'Fine-tune compression quality with the CRF slider - balance between file size and visual fidelity.',
     details: ['CRF 0–51 range control', 'Ultrafast WASM preset', 'Works with H.264, VP8/9', 'Ideal for sharing & storage']
   },
   {
@@ -209,7 +209,7 @@ const ALL_FEATURES: FeatureItem[] = [
   {
     icon: Mic, category: 'audio', color: 'pink',
     title: 'Voice / Podcast Profile',
-    desc: 'One-click preset tuned for speech clarity — cuts low rumble at 80Hz and hiss above 8kHz.',
+    desc: 'One-click preset tuned for speech clarity - cuts low rumble at 80Hz and hiss above 8kHz.',
     details: ['80Hz high-pass for rumble', '8kHz low-pass for hiss', 'Loudness normalized to -16 LUFS', 'Perfect for podcasts & calls'],
     badge: 'New'
   },
@@ -230,14 +230,14 @@ const ALL_FEATURES: FeatureItem[] = [
   {
     icon: Settings2, category: 'audio', color: 'amber',
     title: 'Custom Filter Builder',
-    desc: 'Fine-tune every parameter manually — high-pass, low-pass, noise gate, gain and compression thresholds.',
+    desc: 'Fine-tune every parameter manually - high-pass, low-pass, noise gate, gain and compression thresholds.',
     details: ['High-pass: 20–400 Hz range', 'Low-pass: 2–20 kHz range', 'Gate threshold: -70 to -10 dB', 'Output gain: ±12 dB'],
     badge: 'New'
   },
   {
     icon: Download, category: 'audio', color: 'teal',
     title: 'Multi-Format Audio Export',
-    desc: 'Export cleaned audio in your choice of format — from compressed streaming formats to studio-grade lossless.',
+    desc: 'Export cleaned audio in your choice of format - from compressed streaming formats to studio-grade lossless.',
     details: ['MP3 (libmp3lame, q:a 2)', 'WAV (PCM 16-bit, lossless)', 'OGG Vorbis (open source)', 'FLAC (lossless compressed)'],
     badge: 'New'
   },
@@ -307,7 +307,7 @@ export default function Features() {
             Comprehensive <span className="gradient-text">Feature Directory</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-            ImgConvert Pro packs four complete tool suites into one secure browser workspace — PDF editing, image conversion, video processing, and <span className="text-violet-600 dark:text-violet-400 font-semibold">AI audio noise removal</span>. Every operation runs instantly inside your local hardware.
+            ImgConvert Pro packs four complete tool suites into one secure browser workspace - PDF editing, image conversion, video processing, and <span className="text-violet-600 dark:text-violet-400 font-semibold">AI audio noise removal</span>. Every operation runs instantly inside your local hardware.
           </p>
 
           {/* Stats row */}
@@ -486,7 +486,7 @@ export default function Features() {
               Experience Desktop-Class Performance
             </h3>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
-              Launch our secure sandboxes instantly — no subscriptions, no registration, no data uploads. Just clean in-browser processing.
+              Launch our secure sandboxes instantly - no subscriptions, no registration, no data uploads. Just clean in-browser processing.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link to="/converter">
