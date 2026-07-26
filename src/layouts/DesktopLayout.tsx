@@ -28,10 +28,10 @@ export function DesktopLayout() {
   const p = location.pathname;
 
   return (
-    <div className="flex h-[calc(100vh-2rem)] overflow-hidden bg-slate-50 dark:bg-slate-900">
+    <div className="flex flex-col md:flex-row h-[calc(100vh-2rem)] overflow-hidden bg-slate-50 dark:bg-slate-900">
       <Sidebar />
       
-      <main className="flex-1 overflow-y-auto custom-sidebar-scrollbar flex flex-col bg-white dark:bg-surface-950 relative rounded-tl-2xl border-t border-l border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none transition-colors duration-300">
+      <main className="flex-1 overflow-y-auto custom-sidebar-scrollbar flex flex-col bg-white dark:bg-surface-950 relative rounded-tl-2xl md:border-t md:border-l border-t-0 border-l-0 border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none transition-colors duration-300 pb-16 md:pb-0">
         <div style={{ display: p === '/dashboard' ? 'block' : 'none', height: '100%' }}>
           <Dashboard />
         </div>

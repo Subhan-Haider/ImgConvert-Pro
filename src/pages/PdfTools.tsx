@@ -1768,7 +1768,7 @@ export default function PdfTools() {
 
         {/* PDF Tool Navigation - Flowing Pills */}
         <div className="mb-8">
-          <div className="flex flex-wrap items-center justify-center gap-2 p-2.5 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm">
+          <div className="flex flex-row items-center gap-2 p-2.5 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shadow-sm overflow-x-auto whitespace-nowrap hide-scrollbar">
             {(() => {
               const tools: { tab: ActiveTab; label: string; icon: any; color: string }[] = [
                 { tab: 'annotate',     label: 'Annotate',      icon: Edit3,          color: 'from-violet-500 to-purple-600' },
