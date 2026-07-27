@@ -184,7 +184,11 @@ Make sure you have [Node.js](https://nodejs.org/) (version 18+ recommended) inst
    *The optimized static assets will be compiled directly in the `dist` directory.*
 
 ---
-
+**Version 2:** 
+```bash
+https://github.com/Subhan-Haider/imgco
+```
+---
 ## 📝 License & Copyright
 
 **Copyright (c) 2026 Subhan Haider. All Rights Reserved.**
