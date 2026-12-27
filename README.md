@@ -175,13 +175,13 @@ Install [Node.js](https://nodejs.org/) 20.19 or later in the 20.x series, or 22.
    ```bash
    npm run dev
    ```
-   *The application will boot at `http://localhost:5173` (or `http://localhost:5175`).*
+   *Vite defaults to `http://localhost:5173`. If that port is in use, open the URL printed in the terminal.*
 
-4. **Verify TypeScript & compile a production-ready package:**
+4. **Build the web and desktop app:**
    ```bash
    npm run build
    ```
-   *The optimized static assets will be compiled directly in the `dist` directory.*
+   *This command checks TypeScript, builds the web assets in `dist/`, and packages the Electron app in `release/`.*
 
 ---
 **Version 2:** 
