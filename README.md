@@ -157,7 +157,7 @@ Image-Converter-website-main/
 ## 🚀 Running Locally
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (version 18+ recommended) installed.
+Install [Node.js](https://nodejs.org/) 20.19 or later in the 20.x series, or 22.12 or later, to run Vite 8.
 
 ### Installation
 1. **Clone the repository:**
