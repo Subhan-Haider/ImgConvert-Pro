@@ -163,7 +163,7 @@ Install [Node.js](https://nodejs.org/) 20.19 or later in the 20.x series, or 22.
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/Subhan-Haider/ImgConvert-Pro.git
-   cd Image-Converter-website-main
+   cd ImgConvert-Pro
    ```
 
 2. **Install node dependencies:**
